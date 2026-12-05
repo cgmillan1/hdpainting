@@ -1,0 +1,134 @@
+/* Demo mode: the whole app runs in the browser with sample data and no Supabase.
+   Open admin.html?demo (as admin), ?demo=manager, ?demo=contractor, or proyecto.html?demo for the client view.
+   Data lives in sessionStorage, so each visitor gets a fresh copy. It mirrors the real permissions:
+   a contractor sees only assigned projects and never money. Used to sell the app and to test the UI. */
+(function () {
+  const q = new URLSearchParams(location.search);
+  if (!q.has('demo')) return;
+  const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
+  const KEY = 'app-demo-db-v3', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
+  const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+  const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
+  const now = () => new Date().toISOString();
+  const B = window.BRAND || { name: 'Demo Co', short: 'Demo' };
+
+  function seed() {
+    const U = { admin: 'u-admin', manager: 'u-manager', contractor: 'u-carlos' };
+    const p1 = 'demo-p1', p2 = 'demo-p2', p3 = 'demo-p3';   // fixed ids so walkthrough videos can open them
+    const svc = (B.services && B.services[0] && B.services[0].id) || 'remodel';
+    const db = {
+      settings: [{ owner: U.admin, company: B.name, contact_name: 'Ana Pérez', phone: '(801) 555-0134', email: 'hola@example.com', legal_name: B.name, license_no: '12345-5501', address: 'Lehi, UT', warranty: '1 año en mano de obra', extra_terms: '', share_pct: 0 }],
+      team: [
+        { user_id: U.admin, name: 'Ana Pérez', email: 'ana@example.com', role: 'admin', active: true, created_at: now() },
+        { user_id: U.manager, name: 'Mario López', email: 'mario@example.com', role: 'manager', active: true, created_at: now() },
+        { user_id: U.contractor, name: 'Carlos Ruiz', email: 'carlos@example.com', role: 'contractor', active: true, created_at: now() }],
+      projects: [
+        { id: p1, owner: U.admin, assigned_to: U.contractor, crew: [], client_token: 'demo-token-1', client_name: 'Familia Rivera (ejemplo)', client_phone: '8015550199', client_email: 'rivera@example.com', title: 'Remodelación de cocina', service: svc, details: 'Gabinetes nuevos, cubierta de cuarzo y backsplash.', address: '1450 N Valley View Dr, Lehi, UT', start_date: day(-18), end_date: day(28), status: 'progress', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
+        { id: p2, owner: U.admin, assigned_to: null, crew: [], client_token: 'demo-token-2', client_name: 'John Smith (example)', client_phone: '8015550142', client_email: '', title: 'Deck 16x20', service: svc, details: '', address: 'American Fork, UT', start_date: day(10), end_date: day(24), status: 'estimate_sent', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() },
+        { id: p3, owner: U.admin, assigned_to: U.contractor, crew: [], client_token: 'demo-token-3', client_name: 'Sra. Gómez (ejemplo)', client_phone: '', client_email: '', title: 'Baño principal', service: svc, details: '', address: 'Saratoga Springs, UT', start_date: day(-60), end_date: day(-20), status: 'done', tax_rate: 7.25, review_status: 'approved', contract_amount: 0, created_at: now() }],
+      leads: [
+        { id: uid(), owner: U.admin, name: 'Laura Méndez', phone: '8015550111', email: '', city: 'Orem', service: svc, message: '¿Pueden cotizar una pérgola de 12x14?', lang: 'es', status: 'new', photos: [], sms_consent_at: now(), notes: '', created_at: now() },
+        { id: uid(), owner: U.admin, name: 'Mike Turner', phone: '8015550142', email: 'mike.t@example.com', city: 'Lehi', service: svc, message: 'Looking to finish part of my basement, about 600 sq ft.', lang: 'en', status: 'contacted', photos: [], notes: 'Called Monday. Wants a visit after 5 pm.', next_follow_up: new Date(Date.now() - 2 * 864e5).toISOString().slice(0, 10), last_contact_at: new Date(Date.now() - 4 * 864e5).toISOString(), created_at: new Date(Date.now() - 6 * 864e5).toISOString() },
+        { id: uid(), owner: U.admin, name: 'Ana Rodríguez', phone: '3855550177', email: '', city: 'American Fork', service: svc, message: 'Quiero cambiar el piso de la cocina y la sala.', lang: 'es', status: 'quoted', quote_amount: 6800, photos: [], notes: 'Le mandé el estimado por correo.', next_follow_up: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10), created_at: new Date(Date.now() - 9 * 864e5).toISOString() },
+        { id: uid(), owner: U.admin, name: 'Greg Hall', phone: '8015550190', email: '', city: 'Provo', service: svc, message: 'Deck repair quote.', lang: 'en', status: 'lost', lost_reason: 'Eligió a otro por precio', photos: [], notes: '', created_at: new Date(Date.now() - 20 * 864e5).toISOString() }
+      ],
+      templates: []
+    };
+    CHILD.forEach(t => db[t] = []);
+    const add = (t, r) => db[t].push({ id: uid(), created_at: now(), ...r });
+    [['mat', 'Gabinetes shaker blancos', 1, 6800], ['mat', 'Cubierta de cuarzo', 42, 65], ['lab', 'Instalación y acabados', 1, 5200]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p1, kind, description, qty, price, sort: i }));
+    [['mat', 'Madera compuesta', 320, 9.5], ['lab', 'Mano de obra', 1, 4200]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p2, kind, description, qty, price, sort: i }));
+    [['Demolición', true, day(-15)], ['Plomería y electricidad', true, day(-8)], ['Instalar gabinetes', false, day(5)], ['Cubierta y backsplash', false, day(15)], ['Limpieza final', false, day(27)]].forEach(([title, done, due_date], i) => add('steps', { project_id: p1, title, done, due_date, sort: i }));
+    [['Gabinetes', 1, 'juego', true], ['Cuarzo', 42, 'sqft', false], ['Azulejo subway', 30, 'sqft', true]].forEach(([name, qty, unit, purchased], i) => add('materials', { project_id: p1, name, qty, unit, purchased, purchased_on: purchased ? day(-10) : null, sort: i }));
+    add('payments', { project_id: p1, paid_on: day(-18), note: 'Anticipo', amount: 6000 });
+    add('payments', { project_id: p3, paid_on: day(-20), note: 'Pago final', amount: 9400 });
+    add('change_orders', { project_id: p1, title: 'Gabinete extra para la despensa', details: 'Un gabinete alto de 24 pulgadas junto al refri.', kind: 'mat', amount: 850, status: 'pending' });
+    [['Anticipo', 6000], ['Al instalar gabinetes', 5000], ['Al terminar', 3730]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
+    add('budget', { project_id: p1, category: 'Materiales', amount: 9000, sort: 0 });
+    add('expenses', { project_id: p1, spent_on: day(-10), description: 'Gabinetes', category: 'Materiales', vendor: 'Home Depot', amount: 4100, tax_cat: 'materials' });
+    add('updates', { project_id: p1, body: 'Terminamos la demolición y la plomería nueva ya pasó inspección.', photos: [] });
+    add('comments', { project_id: p1, author: 'client', name: 'Sra. Rivera', body: '¡Se ve muy bien! ¿Cuándo llegan los gabinetes?', seen: false });
+    add('comments', { project_id: p1, author: 'contractor', name: 'Ana', body: 'Llegan el lunes, empezamos a instalar el martes.', seen: true });
+    add('tasks', { project_id: p1, title: 'Medir para la cubierta', assigned_to: U.contractor, due_date: day(3), done: false });
+    return { db, U };
+  }
+
+  let state; try { state = JSON.parse(sessionStorage.getItem(KEY)); } catch (_) {}
+  if (!state || !state.db) state = seed();
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} };
+  const db = state.db, me = state.U[asRole];
+  const isStaff = asRole !== 'contractor';
+  const mine = p => isStaff || p.assigned_to === me || (p.crew || []).includes(me);
+  const visible = t => (MONEY.includes(t) && !isStaff) ? [] : (db[t] || []).filter(r => !r.project_id || mine(db.projects.find(p => p.id === r.project_id) || {}));
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const pixel = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#c9c3ba"/></svg>');
+  const deny = () => { throw new Error(location.search.includes('lang=en') ? 'Not allowed in this role' : 'No permitido para este rol'); };
+
+  window.APP_MOCK = {
+    ready: true, demo: true, CHILD,
+    track() {}, async feedback() {},
+    async session() { return { user: { id: me, email: (db.team.find(t => t.user_id === me) || {}).email } }; },
+    onAuth() {}, async signIn() {}, async signInGoogle() {}, async signOut() { sessionStorage.removeItem(KEY); location.href = location.pathname + '?demo=' + asRole; },
+    async getSettings() {   // same as the real app: contractors only get the company contact
+      const s = clone(db.settings[0]);
+      return isStaff ? s : { company: s.company, contact_name: s.contact_name, phone: s.phone, email: s.email };
+    },
+    async saveSettings(p) { if (asRole !== 'admin') deny(); Object.assign(db.settings[0], p); save(); return clone(db.settings[0]); },
+    async loadAll() {
+      return db.projects.filter(mine).sort((a, b) => b.created_at < a.created_at ? -1 : 1)
+        .map(p => Object.assign({ project: isStaff ? clone(p) : Object.assign(clone(p), { client_token: null, contract_amount: null, budget_file: null }) }, Object.fromEntries(CHILD.map(t => [t, clone(visible(t).filter(r => r.project_id === p.id))]))));
+    },
+    async expensesYear(y) { return isStaff ? clone(db.expenses.filter(e => String(e.spent_on || '').startsWith(String(y)))) : []; },
+    async templates() { return clone(db.templates); },
+    async insert(t, row) {
+      if (!isStaff && (MONEY.includes(t) || t === 'projects' || t === 'leads')) deny();
+      const r = { id: uid(), created_at: now(), ...row }; if (t === 'projects') Object.assign(r, { owner: state.U.admin, client_token: 'demo-' + uid().slice(0, 8), crew: r.crew || [], review_status: r.review_status || 'approved' });
+      (db[t] = db[t] || []).push(r); save(); return clone(r);
+    },
+    async insertMany(t, rows) { const out = []; for (const r of rows) out.push(await this.insert(t, r)); return out; },
+    async update(t, id, patch) {
+      if (!isStaff && (MONEY.includes(t) || ['projects', 'settings', 'team', 'leads'].includes(t))) deny();
+      const r = (db[t] || []).find(x => x.id === id || x.user_id === id); if (!r) throw new Error('not found');
+      if (t === 'leads') { patch = { ...patch, updated_at: now() }; delete patch.sms_consent_at; }
+      Object.assign(r, patch); save(); return clone(r);
+    },
+    async remove(t, id) { if (!isStaff && (MONEY.includes(t) || t === 'projects')) deny(); db[t] = (db[t] || []).filter(x => x.id !== id); save(); },
+    async markSeen(pid) { db.comments.forEach(c => { if (c.project_id === pid && c.author === 'client') c.seen = true; }); save(); },
+    async upload(_b, path) { return path; }, async removeFiles() {}, async listFolder() { return []; },
+    docUrl() { return pixel; }, photoUrl() { return pixel; }, async signUrl() { return pixel; }, async receiptUrl() { return pixel; }, async receiptUrls(ps) { return Object.fromEntries(ps.map(p => [p, pixel])); },
+    async receiptAI() { throw new Error('Demo: la lectura de facturas funciona con la app real.'); },
+    async me() { return clone(db.team.find(t => t.user_id === me)); },
+    async team() { return clone(db.team); },
+    async setRole(u, role) { if (asRole !== 'admin') deny(); db.team.find(t => t.user_id === u).role = role; save(); },
+    async teamFn(action, b = {}) {
+      if (asRole !== 'admin') deny();
+      if (action === 'create') { const r = { user_id: uid(), name: b.name, email: b.email, role: b.role, active: true, created_at: now() }; db.team.push(r); save(); return { ok: true, user_id: r.user_id }; }
+      if (action === 'remove') { db.team = db.team.filter(t => t.user_id !== b.user_id); save(); }
+      return { ok: true };
+    },
+    async changePassword() {},
+    async pushKey() { return null; }, async pushTest() {}, async savePush() {}, async pushLang() {}, async removePush() {},
+    async listLeads() { return isStaff ? clone(db.leads) : []; },
+    async submitLead(f) { const { sms, pics, ...rest } = f; db.leads.unshift({ id: uid(), owner: state.U.admin, ...rest, status: 'new', photos: pics || [], sms_consent_at: sms && f.phone ? now() : null, created_at: now() }); save(); },
+    async uploadLeadPhoto(_b, folder, n) { return `new/${folder}/${n}.jpg`; }, async leadPhotoUrls(ps) { return Object.fromEntries(ps.map(p => [p, pixel])); },
+    async clientProject(tok) {
+      const p = db.projects.find(x => x.client_token === tok) || db.projects[0]; if (!p) return null;
+      const of = t => clone((db[t] || []).filter(r => r.project_id === p.id));
+      const s = db.settings[0];
+      return { project: clone(p), contact: { company: s.company, name: s.contact_name, phone: s.phone, email: s.email, legal_name: s.legal_name, license_no: s.license_no, address: s.address },
+        items: of('items'), materials: of('materials'), steps: of('steps'), updates: of('updates'), payments: of('payments'), milestones: of('milestones'),
+        change_orders: of('change_orders').filter(c => c.status !== 'draft'), comments: of('comments'), documents: of('documents').filter(d => ['sent', 'signed'].includes(d.status)) };
+    },
+    async clientComment(tok, who, msg) { const p = db.projects.find(x => x.client_token === tok) || db.projects[0]; db.comments.push({ id: uid(), project_id: p.id, author: 'client', name: who, body: msg, seen: false, created_at: now() }); save(); },
+    async clientDecide(tok, co, approve, who) { const c = db.change_orders.find(x => x.id === co); if (c) Object.assign(c, { status: approve ? 'approved' : 'declined', decided_by: who, decided_at: now() }); save(); }
+  };
+
+  // a small ribbon so nobody mistakes the demo for the real app
+  addEventListener('DOMContentLoaded', () => {
+    const r = document.createElement('div'); r.id = 'demo-ribbon';
+    r.textContent = 'DEMO · ' + (/proyecto/.test(location.pathname) ? 'Client / Cliente' : { admin: 'Admin', manager: 'Manager', contractor: 'Contractor' }[asRole]);
+    r.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));z-index:99999;background:#111;color:#fff;font:600 12px system-ui;padding:6px 12px;border-radius:99px;opacity:.85;pointer-events:none';
+    document.body.appendChild(r);
+  });
+})();

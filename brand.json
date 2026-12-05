@@ -1,0 +1,27 @@
+{
+  "name": "HD Painting",
+  "short": "HD Painting",
+  "key": "hdpainting",
+  "initials": "HD",
+  "tagline": {"es": "Precisión en cada pincelada", "en": "Precision in every stroke"},
+  "lang": "en",
+  "colors": {"accent": "#F58232", "header": "#081B30"},
+  "logo": "brand/png/hd-emblem-1024.png",
+  "services": [
+    {"id": "interior", "es": "Pintura interior", "en": "Interior painting"},
+    {"id": "exterior", "es": "Pintura exterior", "en": "Exterior painting"},
+    {"id": "cabinets", "es": "Pintura de gabinetes", "en": "Cabinet painting"},
+    {"id": "commercial", "es": "Pintura comercial", "en": "Commercial painting"},
+    {"id": "fence", "es": "Cercas y decks", "en": "Fence & deck staining"},
+    {"id": "drywall", "es": "Reparación de drywall", "en": "Drywall repair"},
+    {"id": "other", "es": "Otro", "en": "Other"}
+  ],
+  "panel_title": {"es": "Panel", "en": "Dashboard"},
+  "app_label": "HD Painting",
+  "description": "Painting projects, estimates, payments and client updates",
+  "phone": "[PHONE - confirm]",
+  "email": "[EMAIL - confirm]",
+  "city": "Utah (service area to confirm)",
+  "session_recording": false,
+  "sms_updates": false
+}

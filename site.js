@@ -1,0 +1,159 @@
+/* HD Painting website behaviour. Business info comes from site-config.js (window.HD). */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const L = window.LANG || 'en', T = window.T || {}, HD = window.HD || {};
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tbc = `<span class="tbc">${esc(T.tbc)}</span>`;
+  document.documentElement.classList.add('js');
+  const M = {
+    sending: { en: 'Sending...', es: 'Enviando...' }, uploading: { en: 'Uploading photos...', es: 'Subiendo fotos...' },
+    errName: { en: 'Please enter your name.', es: 'Escriba su nombre.' },
+    errContact: { en: 'Add a phone number or an email so we can reach you.', es: 'Agregue un teléfono o un correo para poder contactarlo.' },
+    errEmail: { en: 'That email does not look right.', es: 'Ese correo no parece correcto.' },
+    errSend: { en: 'We could not send your request. Please try again.', es: 'No pudimos enviar su solicitud. Intente de nuevo.' },
+    errMany: { en: 'Too many requests right now. Please try again later.', es: 'Demasiadas solicitudes por ahora. Intente más tarde.' },
+    errPics: { en: 'The photos could not be uploaded. Remove them or try again.', es: 'No se pudieron subir las fotos. Quítelas o intente de nuevo.' },
+    okH: { en: 'Thank you!', es: '¡Gracias!' },
+    okP: { en: 'We received your request and will contact you soon to schedule your free estimate.', es: 'Recibimos su solicitud y lo contactaremos pronto para agendar su presupuesto gratis.' },
+    demo: { en: 'Preview mode: this request was not sent because the database is not connected yet.', es: 'Modo de vista previa: esta solicitud no se envió porque la base de datos aún no está conectada.' },
+    remove: { en: 'Remove photo', es: 'Quitar foto' }
+  };
+  const t = k => (M[k] || {})[L] || k;
+
+  /* ---------- nav ---------- */
+  const burger = $('.burger'), links = $('#navLinks');
+  burger.addEventListener('click', () => { const o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', o); links.classList.toggle('open', o); });
+  links.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); links.classList.remove('open'); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { burger.click(); burger.focus(); } });
+
+  /* ---------- hero: real photo if provided, else the house gets painted (about 5 s, once) ---------- */
+  if (HD.heroPhoto) {
+    $('#heroBg').innerHTML = `<img src="${esc(HD.heroPhoto)}" alt="" fetchpriority="high">`; $('.artNote').remove();
+  } else {
+    const rect = $('#paintRect'), roller = $('#roller'), x0 = 940, w = 620;
+    const set = k => { rect.setAttribute('width', w * k); roller.setAttribute('transform', `translate(${x0 + w * k} 0)`); roller.style.opacity = k >= 1 ? 0 : 1; };
+    if (reduce) set(1);
+    else {
+      const dur = 4800, t0 = performance.now() + 700, ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      const tick = n => { const k = Math.max(0, Math.min(1, (n - t0) / dur)); set(ease(k)); if (k < 1) requestAnimationFrame(tick); };
+      roller.style.transition = 'opacity .6s'; requestAnimationFrame(tick);
+    }
+  }
+
+  /* ---------- before / after slider ---------- */
+  const ba = $('#ba'), range = $('#baRange');
+  if (HD.beforeAfter && HD.beforeAfter.length) {
+    const p = HD.beforeAfter[0];
+    $('#baB').innerHTML = `<img src="${esc(p.before)}" alt="${esc(T.baBefore)}" loading="lazy">`;
+    $('#baA').innerHTML = `<img src="${esc(p.after)}" alt="${esc(T.baAfter)}" loading="lazy">`;
+    $('#baNote').textContent = p[L] || p.en || '';
+  }
+  const setX = v => ba.style.setProperty('--x', v + '%');
+  range.addEventListener('input', () => setX(range.value));
+  if (!reduce && 'IntersectionObserver' in window) {   /* one gentle hint sweep the first time it is seen */
+    const o = new IntersectionObserver(es => { if (!es[0].isIntersecting) return; o.disconnect();
+      const t0 = performance.now(); const tick = n => { const k = Math.min(1, (n - t0) / 1600); const v = 50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k); if (document.activeElement !== range) { setX(v); range.value = v; } if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    }, { threshold: .6 }); o.observe(ba);
+  }
+
+  /* ---------- gallery ---------- */
+  const gal = $('#gallery'), CATS = ['interior', 'exterior', 'cabinets', 'commercial', 'fence'];
+  const catName = c => { const b = $(`.chip[data-cat="${c}"]`); return b ? b.textContent : c; };
+  const ph = '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 36 L18 16 L26 24 L38 6 L62 36"/><path d="M22 38 L34 28 L46 38"/></svg>';
+  const drawGallery = cat => {
+    const items = (HD.gallery || []).filter(g => cat === 'all' || g.cat === cat);
+    if (items.length) gal.innerHTML = items.map(g => `<li><figure style="margin:0;height:100%"><img src="${esc(g.src)}" alt="${esc(g[L] || g.en || catName(g.cat))}" loading="lazy"><figcaption>${esc(g[L] || g.en || catName(g.cat))}</figcaption></figure></li>`).join('');
+    else gal.innerHTML = (cat === 'all' ? [...CATS, 'interior'] : [cat, cat, cat]).map(c => `<li class="empty">${ph}<b>${esc(catName(c))}</b><span>${esc(T.galEmpty)}</span></li>`).join('');
+  };
+  $$('.chip').forEach(b => b.addEventListener('click', () => { $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); drawGallery(b.dataset.cat); }));
+  drawGallery('all');
+
+  /* ---------- reviews (real ones only) ---------- */
+  const rv = $('#reviews'), revs = HD.reviews || [];
+  rv.innerHTML = revs.length ? revs.map(r => `<blockquote class="review" style="margin:0"><div class="stars" aria-label="${r.stars || 5} / 5">${'★'.repeat(r.stars || 5)}</div><p>${esc(r.text)}</p><footer>${esc(r.name)}${r.source ? ` <span>· ${esc(r.source)}</span>` : ''}</footer></blockquote>`).join('')
+    : `<p class="revEmpty">${esc(T.revEmpty)}</p>`;
+  if (HD.reviewLink) { const a = $('#revWrite'); a.href = HD.reviewLink; a.target = '_blank'; a.rel = 'noopener'; a.hidden = false; }
+
+  /* ---------- contact details (placeholders until confirmed) ---------- */
+  const ic = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const phoneI = ic('<path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 3 5a2 2 0 0 1 2-2Z"/>');
+  const mailI = ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
+  const tel = HD.phone ? `<a href="tel:${esc(HD.phone.replace(/[^\d+]/g, ''))}">${esc(HD.phone)}</a>` : tbc;
+  const mail = HD.email ? `<a href="mailto:${esc(HD.email)}">${esc(HD.email)}</a>` : tbc;
+  $('#contact').innerHTML = `<li>${phoneI}<span>${tel}</span></li><li>${mailI}<span>${mail}</span></li>`;
+  $('#footContact').innerHTML = `<li>${tel}</li><li>${mail}</li>`;
+  $('#footAreas').innerHTML = HD.areas && HD.areas.length ? HD.areas.map(a => `<li>${esc(a)}</li>`).join('') : `<li>Utah ${tbc}</li>`;
+  const soc = Object.entries(HD.social || {}).filter(([, u]) => u);
+  $('#footSoc').innerHTML = soc.length ? soc.map(([k, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(k[0].toUpperCase() + k.slice(1))}</a></li>`).join('') : `<li>${tbc}</li>`;
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---------- reveal on scroll, process line ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    $$('.rv').forEach((n, i) => { n.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(n); });
+    const so = new IntersectionObserver(es => { if (es[0].isIntersecting) { $('.steps').style.setProperty('--sp', 1); so.disconnect(); } }, { threshold: .3 }); so.observe($('.steps'));
+  } else { $$('.rv').forEach(n => n.classList.add('in')); $('.steps').style.setProperty('--sp', 1); }
+
+  /* ---------- sticky mobile button hides while the form is on screen ---------- */
+  const sticky = $('#sticky');
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const so2 = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sticky.classList.toggle('hide', seen.size > 0); }, { threshold: .05 });
+    so2.observe($('.ctas')); so2.observe($('#estimate'));
+  }
+
+  /* ---------- "Request this service" preselects the form ---------- */
+  $$('[data-svc]').forEach(a => a.addEventListener('click', () => { $('#fsvc').value = a.dataset.svc; }));
+
+  /* ---------- photos ---------- */
+  let pics = [];
+  const picList = $('#picList'), fpics = $('#fpics');
+  const shrink = file => new Promise(res => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); c.toBlob(b => res(b), 'image/jpeg', .82); };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+  const drawPics = () => { picList.innerHTML = pics.map((p, i) => `<li><img src="${p.url}" alt=""><button type="button" data-rm="${i}" aria-label="${t('remove')}">×</button></li>`).join(''); };
+  fpics.addEventListener('change', () => { [...fpics.files].filter(f => /^image\//.test(f.type)).forEach(f => { if (pics.length < 5) pics.push({ file: f, url: URL.createObjectURL(f) }); }); fpics.value = ''; drawPics(); });
+  picList.addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; const [p] = pics.splice(+b.dataset.rm, 1); URL.revokeObjectURL(p.url); drawPics(); fpics.focus(); });
+
+  /* ---------- estimate form: goes to the Leads tab in the HD Painting app ---------- */
+  const f = $('#estf'), err = $('#ferr'), ok = $('#fok'), btn = f.querySelector('[type=submit]'), label = btn.textContent;
+  const done = demo => {
+    [...f.children].forEach(x => { if (x !== ok) x.hidden = true; });
+    ok.innerHTML = `<b>${t('okH')}</b>${esc(t('okP'))}${demo ? `<small>${esc(t('demo'))}</small>` : ''}`;
+    ok.hidden = false; ok.tabIndex = -1; ok.focus();
+  };
+  f.addEventListener('submit', async e => {
+    e.preventDefault(); err.textContent = '';
+    const v = Object.fromEntries(new FormData(f)); Object.keys(v).forEach(k => v[k] = String(v[k] || '').trim());
+    if (v.website) return; delete v.website;  /* bots fill the hidden field */
+    $$('[aria-invalid]', f).forEach(x => x.removeAttribute('aria-invalid'));
+    const bad = (n, m) => { err.textContent = t(m); f.elements[n].setAttribute('aria-invalid', 'true'); f.elements[n].focus(); };
+    if (!v.name) return bad('name', 'errName');
+    if (!v.phone && !v.email) return bad('phone', 'errContact');
+    if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)) return bad('email', 'errEmail');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = t('sending');
+    if (!window.API || !API.ready) { setTimeout(() => done(true), 500); return; }
+    try {
+      const paths = [];
+      if (pics.length) {
+        btn.textContent = t('uploading');
+        const folder = crypto.randomUUID ? crypto.randomUUID() : Date.now() + '' + Math.random().toString(16).slice(2);
+        try { for (let i = 0; i < pics.length; i++) { const b = await shrink(pics[i].file); if (b) paths.push(await API.uploadLeadPhoto(b, folder, i + 1)); } }
+        catch (x) { console.error(x); err.textContent = t('errPics'); btn.disabled = false; btn.textContent = label; return; }
+      }
+      await API.submitLead({ ...v, lang: L, pics: paths });
+      done(false);
+    } catch (x) {
+      console.error(x); err.textContent = t(/too many/i.test(x.message || '') ? 'errMany' : 'errSend');
+      btn.disabled = false; btn.textContent = label;
+    }
+  });
+})();
