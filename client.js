@@ -73,6 +73,7 @@ function render() {
   const y = scrollY;
   app.innerHTML = state === 'ok' ? page() : state === 'nolink' ? message(t('noLink')) : state === 'missing' ? message(t('notFound')) : state === 'error' ? message(t('error'), true) : message(t('loading'));
   scrollTo(0, y); const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;
+  if (state === 'ok' && window.HDReview) HDReview(b.project, contact);
 }
 async function load() {
   if (!tok) { state = 'nolink'; return render(); }

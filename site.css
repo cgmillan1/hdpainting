@@ -335,7 +335,7 @@ ul,ol{list-style:none;margin:0;padding:0}
   .svcGrid{grid-template-columns:1fr}
   .heroFoot{flex-wrap:wrap;row-gap:10px}
   .artNote{order:-1;flex-basis:100%;margin:0}
-  .heroIn{padding-bottom:132px}
+  .heroIn{padding-bottom:150px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}

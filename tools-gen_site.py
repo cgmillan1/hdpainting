@@ -238,7 +238,7 @@ def page(lang):
 <link rel="stylesheet" href="fonts/hd.css?v=1">
 <link rel="stylesheet" href="site.css?v=3">
 <link rel="preload" as="image" href="img/hero/1-drywall-1600.webp" imagesrcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" imagesizes="100vw">
-<script>try{{var d=document.documentElement;if(sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}}catch(e){{}}</script>
+<script>try{{var d=document.documentElement;if(/[?&]nointro/.test(location.search)||sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
@@ -331,7 +331,7 @@ def page(lang):
 
 <section class="sec" id="about" aria-labelledby="aboutH">
   <div class="wrap about">
-    <div class="rv"><p class="eyebrow">{e(s['aboutEy'])}</p><h2 id="aboutH">{e(s['aboutH'])}</h2><p>{e(s['aboutP'])}</p><p class="ph">{e(s['aboutTbc'])}</p></div>
+    <div class="rv"><p class="eyebrow">{e(s['aboutEy'])}</p><h2 id="aboutH">{e(s['aboutH'])}</h2><p>{e(s['aboutP'])}</p></div>
     <img class="rv" src="brand/hd-emblem.svg" alt="" width="320" height="320" loading="lazy">
   </div>
 </section>

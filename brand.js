@@ -5,6 +5,7 @@ window.BRAND = {
   "short": "HD Painting",
   "key": "hdpainting",
   "initials": "HD",
+  "reviewUrl": null,
   "logo": "icons/logo.png",
   "tagline": {
     "es": "Precisión en cada pincelada",
