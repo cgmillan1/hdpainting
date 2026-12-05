@@ -10,14 +10,22 @@ window.HD = {
   reviewLink: null,     // Google review link (CONFIRM)
 
   /* Real project photos only. Each: { src: 'img/work/kitchen-1.webp', cat: 'interior|exterior|cabinets|commercial|fence', en: 'caption', es: 'leyenda' } */
-  gallery: [],
+  gallery: [
+    { src: 'img/hero/3-finished-900.webp', cat: 'interior', en: 'Kitchen project', es: 'Proyecto de cocina' }
+  ],
 
   /* Real before/after pairs only: { before: 'img/ba/1-before.webp', after: 'img/ba/1-after.webp', en: '', es: '' } */
-  beforeAfter: [],
+  beforeAfter: [
+    { before: 'img/hero/2-cabinets-1600.webp', after: 'img/hero/3-finished-1600.webp', en: 'Kitchen: from bare cabinet boxes to finished.', es: 'Cocina: de gabinetes sin terminar a terminada.' }
+  ],
 
   /* Real customer reviews only, copied with permission: { name: 'First L.', text: '...', stars: 5, source: 'Google' } */
   reviews: [],
 
   /* Optional real hero photo. Until then the site uses the illustrated hero. */
-  heroPhoto: null
+  heroPhoto: null,
+
+  /* true while the hero, before/after and gallery use sample photos. Set false once they are HD Painting's own projects:
+     the small "Sample photos" labels disappear. */
+  sampleMedia: true
 };

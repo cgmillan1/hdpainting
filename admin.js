@@ -437,7 +437,7 @@ function render() {
   const key = ds.f ? `[data-t="${ds.t}"][data-id="${ds.id}"][data-f="${ds.f}"]` : ds.del ? `[data-del="${ds.del}"]` : (a && a.id ? '#' + a.id : null);
   const y = scrollY;
   app.innerHTML = view === 'setup' ? setup() : view === 'login' ? login() : view === 'first' ? first() : view === 'noaccess' ? noAccess() : view === 'home' ? home() : view === 'project' ? project() : `<div class="center"><p>${t('loading')}</p></div>`;
-  document.title = BRAND.short + ' · ' + t('contractor');
+  document.title = BRAND.short + ' · ' + (S.L === 'es' ? 'Panel' : 'Dashboard');
   scrollTo(0, y);
   if (key) { const n = document.querySelector(key); if (n) n.focus({ preventScroll: true }); }
   const ch = $('#chat'); if (ch) ch.scrollTop = ch.scrollHeight;

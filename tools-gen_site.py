@@ -13,7 +13,7 @@ S = {
   h1a='Beautiful Spaces.', h1b='Exceptional Finishes.',
   lead='Transform your home with professional painting and exceptional attention to detail.',
   cta1='Get a Free Estimate', cta2='View Our Work',
-  heroNote='Illustration',
+  heroNote='Sample photos', stg=('Drywall','Cabinets','Finished'), replay='Replay the transformation', skipIntro='Skip intro',
   servEy='What we do', servH='Painting services', servP='From one room to the whole exterior, every job gets the same careful prep and clean finish.',
   svc=[('interior','Interior Painting','Walls, ceilings, trim and doors with clean lines and low-mess prep.'),
        ('exterior','Exterior Painting','Siding, trim, soffits and fascia, prepped and protected for Utah weather.'),
@@ -24,7 +24,7 @@ S = {
   svcQuote='Request this service',
   baEy='Before & after', baH='See the difference', baP='Drag the handle to compare.',
   baBefore='Before', baAfter='After', baRange='Compare before and after',
-  baNote='Illustration only. Real HD Painting projects will appear here.',
+  baNote='Sample photos. Real HD Painting projects will appear here.',
   whyEy='Why HD Painting', whyH='Precision in every stroke',
   why=[('detail','Attention to detail','Careful prep, sharp lines and a final walkthrough before we call it done.'),
        ('talk','Clear communication','You know the schedule, the colors and the next step at every stage.'),
@@ -59,7 +59,7 @@ S = {
   h1a='Espacios hermosos.', h1b='Acabados excepcionales.',
   lead='Transforme su hogar con pintura profesional y una atención excepcional al detalle.',
   cta1='Pida un presupuesto gratis', cta2='Vea nuestro trabajo',
-  heroNote='Ilustración',
+  heroNote='Fotos de muestra', stg=('Drywall','Gabinetes','Terminado'), replay='Ver la transformación otra vez', skipIntro='Saltar intro',
   servEy='Lo que hacemos', servH='Servicios de pintura', servP='Desde un cuarto hasta todo el exterior, cada trabajo recibe la misma preparación cuidadosa y un acabado limpio.',
   svc=[('interior','Pintura interior','Paredes, techos, molduras y puertas con líneas limpias y sin desorden.'),
        ('exterior','Pintura exterior','Siding, molduras, aleros y fascias, preparados y protegidos para el clima de Utah.'),
@@ -70,7 +70,7 @@ S = {
   svcQuote='Pedir este servicio',
   baEy='Antes y después', baH='Vea la diferencia', baP='Arrastre el control para comparar.',
   baBefore='Antes', baAfter='Después', baRange='Comparar antes y después',
-  baNote='Solo ilustración. Aquí aparecerán proyectos reales de HD Painting.',
+  baNote='Fotos de muestra. Aquí aparecerán proyectos reales de HD Painting.',
   whyEy='Por qué HD Painting', whyH='Precisión en cada pincelada',
   why=[('detail','Atención al detalle','Preparación cuidadosa, líneas precisas y una revisión final antes de terminar.'),
        ('talk','Comunicación clara','Usted sabe el horario, los colores y el siguiente paso en cada etapa.'),
@@ -179,6 +179,22 @@ def room_svg(state):
       <rect y="414" width="800" height="66" fill="{floor}"/>
     </svg>'''
 
+def intro_svg():
+    v = open(os.path.join(OUT, 'brand', 'hd-emblem.svg')).read()
+    v = v.replace('<?xml version="1.0"?>', '')
+    for a, b in (('id="sky"', 'id="isky"'), ('url(#sky)', 'url(#isky)'), ('id="stroke"', 'id="istroke"'), ('url(#stroke)', 'url(#istroke)'), ('id="c"', 'id="ic"'), ('url(#c)', 'url(#ic)')):
+        v = v.replace(a, b)
+    v = v.replace('role="img" aria-label="HD Painting"', 'aria-hidden="true" focusable="false"').replace('<title>HD Painting</title>', '')
+    v = v.replace('<circle cx="120" cy="120" r="116"', '<circle class="iDisc" cx="120" cy="120" r="116"', 1)
+    v = v.replace('<circle cx="120" cy="120" r="108" fill="none"', '<circle class="iRing" pathLength="1" cx="120" cy="120" r="108" fill="none"', 1)
+    v = v.replace('<g clip-path="url(#ic)">', '<g class="iScene"><g clip-path="url(#ic)">', 1)
+    k = v.index('</g>', v.index('class="iScene"')); v = v[:k] + '</g></g>' + v[k + 4:]
+    v = v.replace('<path d="M74 120', '<g class="iHouse"><path d="M74 120', 1)
+    i = v.index('<path d="', v.index('stroke-width="1.8"/>')) ; v = v[:i] + '</g><g class="iWord">' + v[i:]
+    j = v.rindex('<path d="M70 214'); v = v[:j] + '</g><g class="iBrush">' + v[j:]
+    v = v.replace('</svg>', '</g></svg>')
+    return v
+
 def page(lang):
     s = S[lang]; e = html.escape
     other_lang = 'es' if lang == 'en' else 'en'
@@ -197,7 +213,7 @@ def page(lang):
           "slogan": "Precision in Every Stroke", "areaServed": {"@type": "State", "name": "Utah"},
           "knowsLanguage": ["en", "es"],
           "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t}} for _, t, _ in S['en']['svc']]}
-    strings = {k: s[k] for k in ('tbc', 'galEmpty', 'baBefore', 'baAfter', 'fName', 'fOr', 'revEmpty')}
+    strings = {k: s[k] for k in ('heroNote', 'tbc', 'galEmpty', 'baBefore', 'baAfter', 'fName', 'fOr', 'revEmpty')}
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -220,14 +236,17 @@ def page(lang):
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/hd.css?v=1">
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="preload" as="image" href="img/hero/1-drywall-1600.webp" imagesrcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" imagesizes="100vw">
+<script>try{{var d=document.documentElement;if(sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+<div class="intro" id="intro" title="{e(s['skipIntro'])}">{intro_svg()}</div>
 <a class="skip" href="#main">{e(s['skip'])}</a>
-<header class="nav" id="top">
+<header class="nav clear" id="top">
   <div class="wrap navIn">
-    <a class="logo" href="{'./' if lang == 'en' else 'es.html'}" aria-label="HD Painting, {e(s['nHome'])}"><img src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"></a>
+    <a class="logo" href="{'./' if lang == 'en' else 'es.html'}" aria-label="HD Painting, {e(s['nHome'])}"><img class="lgDark" src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"><img class="lgLight" src="brand/hd-logo-horizontal-white.svg" alt="" width="250" height="44"></a>
     <nav id="navLinks" aria-label="Main">
       <a href="#top">{e(s['nHome'])}</a><a href="#services">{e(s['nServ'])}</a><a href="#work">{e(s['nWork'])}</a><a href="#about">{e(s['nAbout'])}</a><a href="#contact">{e(s['nContact'])}</a>
       <a class="lang" href="{s['otherHref']}" hreflang="{other_lang}" lang="{other_lang}">{e(s['other'])}</a>
@@ -239,15 +258,26 @@ def page(lang):
 <main id="main">
 
 <section class="hero" aria-labelledby="heroH">
-  <div class="heroBg" id="heroBg">{hero_svg()}</div>
+  <div class="heroBg" id="heroBg">
+    <div class="heroDrift" id="heroDrift">
+      <div class="stage s1"><img src="img/hero/1-drywall-1600.webp" srcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high"></div>
+      <div class="stage s2"><img src="img/hero/2-cabinets-1600.webp" srcset="img/hero/2-cabinets-900.webp 900w, img/hero/2-cabinets-1600.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+      <div class="stage s3"><img src="img/hero/3-finished-1600.webp" srcset="img/hero/3-finished-900.webp 900w, img/hero/3-finished-1600.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+    </div>
+    <div class="roller" id="roller" aria-hidden="true"></div>
+  </div>
   <div class="heroShade" aria-hidden="true"></div>
   <div class="wrap heroIn">
     <p class="eyebrow light">{e(s['eyebrow'])}</p>
     <h1 id="heroH"><span>{e(s['h1a'])}</span> <span class="hl">{e(s['h1b'])}</span></h1>
     <p class="lead">{e(s['lead'])}</p>
-    <div class="ctas"><a class="btn cta lg" href="#estimate">{e(s['cta1'])}</a><a class="btn ghost lg" href="#work">{e(s['cta2'])}</a></div>
+    <div class="ctas"><a class="btn cta lg glow" href="#estimate">{e(s['cta1'])}</a><a class="btn ghost lg" href="#work">{e(s['cta2'])}</a></div>
   </div>
-  <span class="artNote" aria-hidden="true">{e(s['heroNote'])}</span>
+  <div class="heroFoot wrap">
+    <ol class="stages" id="stages" aria-hidden="true"><li class="on">{e(s['stg'][0])}</li><li>{e(s['stg'][1])}</li><li>{e(s['stg'][2])}</li></ol>
+    <button class="replay" id="replay" type="button" aria-label="{e(s['replay'])}" title="{e(s['replay'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <span class="artNote" id="artNote">{e(s['heroNote'])}</span>
+  </div>
 </section>
 
 <section class="sec" id="services" aria-labelledby="servH">
@@ -352,8 +382,8 @@ def page(lang):
 <script src="config.js?v=1" defer></script>
 <script src="errlog.js?v=1" defer></script>
 <script src="api.js?v=1" defer></script>
-<script src="site-config.js?v=1" defer></script>
-<script src="site.js?v=1" defer></script>
+<script src="site-config.js?v=2" defer></script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>
 '''

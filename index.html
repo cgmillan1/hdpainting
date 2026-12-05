@@ -20,14 +20,45 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/hd.css?v=1">
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="preload" as="image" href="img/hero/1-drywall-1600.webp" imagesrcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" imagesizes="100vw">
+<script>try{var d=document.documentElement;if(sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "HD Painting", "url": "https://cgmillan1.github.io/hdpainting/", "logo": "https://cgmillan1.github.io/hdpainting/brand/hd-emblem-512.png", "image": "https://cgmillan1.github.io/hdpainting/brand/hd-emblem-512.png", "slogan": "Precision in Every Stroke", "areaServed": {"@type": "State", "name": "Utah"}, "knowsLanguage": ["en", "es"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Exterior Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cabinet Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fence & Deck Staining"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drywall Repair"}}]}</script>
 </head>
 <body>
+<div class="intro" id="intro" title="Skip intro"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+  
+  <defs>
+    <linearGradient id="isky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".08" stop-color="#2E6FA6"/><stop offset=".42" stop-color="#5B8FBE"/>
+      <stop offset=".62" stop-color="#F58232"/><stop offset=".9" stop-color="#FFBE45"/>
+    </linearGradient>
+    <linearGradient id="istroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#24649A"/><stop offset=".45" stop-color="#F58232"/><stop offset="1" stop-color="#FFBE45"/>
+    </linearGradient>
+    <clipPath id="ic"><circle cx="120" cy="120" r="100"/></clipPath>
+  </defs>
+  <circle class="iDisc" cx="120" cy="120" r="116" fill="#081B30"/>
+  <circle class="iRing" pathLength="1" cx="120" cy="120" r="108" fill="none" stroke="#fff" stroke-width="3"/>
+  <g class="iScene"><g clip-path="url(#ic)">
+    <rect x="0" y="0" width="240" height="118" fill="url(#isky)"/>
+    <path d="M30 118 L72 74 L90 86 L118 50 L148 84 L166 70 L210 118 Z" fill="#1A4F80"/>
+    <path d="M118 50 L131 66 L124 64 L119 71 L112 63 L106 66 Z M72 74 L81 84 L75 82 L70 86 L65 82 Z M166 70 L175 80 L169 78 L165 82 L159 79 Z" fill="#fff"/>
+    <path d="M0 118 L0 96 L8 104 L14 88 L20 102 L28 90 L34 104 L42 92 L48 106 L58 112 L182 112 L192 106 L198 92 L206 104 L212 90 L220 102 L226 88 L232 104 L240 96 L240 118 Z" fill="#0F2B4A"/>
+    <rect x="0" y="112" width="240" height="128" fill="#081B30"/>
+  </g></g>
+  <g class="iHouse"><path d="M74 120 L120 84 L166 120" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M90 116 L120 93 L150 116 L150 124 L90 124 Z" fill="#fff"/>
+  <rect x="113" y="101" width="14" height="13" fill="#081B30"/><path d="M120 101 V114 M113 107.5 H127" stroke="#fff" stroke-width="1.8"/>
+  </g><g class="iWord"><path d="M103.38399999999999 172.0V155.074H86.64399999999999V172.0H74.368V128.6H86.64399999999999V144.906H103.38399999999999V128.6H115.66V172.0Z M123.1 172.0V128.6H143.62199999999999Q150.814 128.6 156.26999999999998 131.26600000000002Q161.726 133.93200000000002 164.795 138.768Q167.86399999999998 143.60399999999998 167.86399999999998 150.3Q167.86399999999998 156.934 164.795 161.801Q161.726 166.668 156.26999999999998 169.334Q150.814 172.0 143.62199999999999 172.0ZM135.37599999999998 162.204H143.12599999999998Q146.846 162.204 149.605 160.809Q152.36399999999998 159.414 153.914 156.71699999999998Q155.464 154.02 155.464 150.3Q155.464 146.518 153.914 143.852Q152.36399999999998 141.186 149.605 139.791Q146.846 138.39600000000002 143.12599999999998 138.39600000000002H135.37599999999998Z" fill="#fff"/>
+  <path d="M42.065 193.5 h14 M183.935 193.5 h14" stroke="#F58232" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M65.115 199.0V188.5H69.91499999999999Q71.355 188.5 72.39750000000001 188.965Q73.44 189.43 74.00999999999999 190.3075Q74.58 191.185 74.58 192.385Q74.58 193.57 74.00999999999999 194.44Q73.44 195.31 72.39750000000001 195.7825Q71.355 196.255 69.91499999999999 196.255H68.085V199.0ZM68.085 193.915H69.735Q70.66499999999999 193.915 71.1225 193.51Q71.58 193.105 71.58 192.385Q71.58 191.65 71.1225 191.245Q70.66499999999999 190.84 69.735 190.84H68.085Z M79.71000000000001 199.0 84.345 188.5H87.27L91.92 199.0H88.83L88.005 196.96H83.565L82.74 199.0ZM87.135 194.77 85.785 191.41 84.435 194.77Z M97.56 199.0V188.5H100.53V199.0Z M107.44500000000001 199.0V188.5H109.89000000000001L114.525 194.095V188.5H117.435V199.0H114.99000000000001L110.355 193.405V199.0Z M126.57000000000001 199.0V190.855H123.34500000000001V188.5H132.75V190.855H129.54000000000002V199.0Z M138.66000000000003 199.0V188.5H141.63000000000002V199.0Z M148.54500000000002 199.0V188.5H150.99L155.625 194.095V188.5H158.535V199.0H156.09L151.455 193.405V199.0Z M170.685 199.21Q169.44 199.21 168.375 198.8125Q167.31 198.415 166.5375 197.68Q165.765 196.945 165.32999999999998 195.9475Q164.89499999999998 194.95 164.89499999999998 193.75Q164.89499999999998 192.55 165.32999999999998 191.5525Q165.765 190.555 166.545 189.82Q167.325 189.085 168.39749999999998 188.6875Q169.47 188.29 170.745 188.29Q172.23 188.29 173.39999999999998 188.785Q174.57 189.28 175.33499999999998 190.21L173.445 191.92Q172.905 191.335 172.2825 191.04250000000002Q171.66 190.75 170.89499999999998 190.75Q170.22 190.75 169.665 190.95999999999998Q169.10999999999999 191.17 168.71999999999997 191.5675Q168.32999999999998 191.965 168.11249999999998 192.5125Q167.89499999999998 193.06 167.89499999999998 193.75Q167.89499999999998 194.41 168.11249999999998 194.965Q168.32999999999998 195.52 168.71999999999997 195.91750000000002Q169.10999999999999 196.315 169.65749999999997 196.5325Q170.20499999999998 196.75 170.86499999999998 196.75Q171.52499999999998 196.75 172.155 196.525Q172.30499999999998 196.48 172.47 196.405V193.525H175.095V197.875Q174.195 198.52 173.01 198.865Q171.825 199.21 170.685 199.21Z" fill="#fff"/>
+  </g><g class="iBrush"><path d="M70 214 C 100 206, 140 206, 172 210 C 150 214, 110 216, 70 214 Z" fill="url(#istroke)"/>
+</g></svg></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="top">
+<header class="nav clear" id="top">
   <div class="wrap navIn">
-    <a class="logo" href="./" aria-label="HD Painting, Home"><img src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"></a>
+    <a class="logo" href="./" aria-label="HD Painting, Home"><img class="lgDark" src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"><img class="lgLight" src="brand/hd-logo-horizontal-white.svg" alt="" width="250" height="44"></a>
     <nav id="navLinks" aria-label="Main">
       <a href="#top">Home</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#contact">Contact</a>
       <a class="lang" href="es.html" hreflang="es" lang="es">Español</a>
@@ -39,69 +70,26 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="heroH">
-  <div class="heroBg" id="heroBg"><svg class="heroArt" viewBox="0 0 1600 830" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#081B30"/><stop offset=".28" stop-color="#15385E"/>
-        <stop offset=".46" stop-color="#2F6FA6"/><stop offset=".6" stop-color="#F58232"/><stop offset=".72" stop-color="#FFBE45"/>
-      </linearGradient>
-      <clipPath id="paintClip"><rect id="paintRect" x="940" y="380" width="0" height="420"/></clipPath>
-    </defs>
-    <rect width="1600" height="900" fill="url(#hsky)"/>
-    <circle cx="1210" cy="640" r="120" fill="#FFBE45" opacity=".35"/>
-    <path d="M0 720 L180 520 L300 610 L470 430 L640 640 L760 560 L900 690 L1040 470 L1200 600 L1330 500 L1600 700 L1600 900 L0 900 Z" fill="#2B5D8C" opacity=".55"/>
-    <path d="M-20 760 L240 560 L360 650 L560 470 L760 700 L900 620 L1120 760 L1300 560 L1460 680 L1620 600 L1620 900 L-20 900 Z" fill="#163E66"/>
-    <path d="M560 470 L612 520 L590 515 L566 540 L545 518 L520 506 Z M1300 560 L1338 596 L1320 593 L1302 610 L1286 596 L1268 590 Z" fill="#fff" opacity=".85"/>
-    <path d="M0 800 L20 760 L36 790 L56 740 L76 790 L96 755 L116 800 L760 800 L780 750 L800 790 L822 735 L846 790 L866 760 L890 800 L1600 800 L1600 900 L0 900 Z" fill="#0B2440"/>
-    <rect y="768" width="1600" height="132" fill="#0A1F36"/>
-    <g class="before">
-      <path d="M980 560 L1180 400 L1380 560 Z" fill="#3C4652"/>
-      <rect x="1010" y="555" width="340" height="215" fill="#A8A59C"/>
-      <path d="M1010 585h340M1010 615h340M1010 645h340M1010 675h340M1010 705h340M1010 735h340" stroke="#97948B" stroke-width="2"/>
-      <path d="M965 568 L1180 395 L1395 568" fill="none" stroke="#C9C5BB" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-      <rect x="1155" y="470" width="50" height="50" fill="#7E8790" stroke="#C9C5BB" stroke-width="7"/>
-      <path d="M1180 470v50M1155 495h50" stroke="#C9C5BB" stroke-width="4"/>
-      <rect x="1040" y="600" width="90" height="80" fill="#7E8790" stroke="#C9C5BB" stroke-width="8"/>
-      <path d="M1085 600v80" stroke="#C9C5BB" stroke-width="4"/>
-      <rect x="1230" y="600" width="90" height="80" fill="#7E8790" stroke="#C9C5BB" stroke-width="8"/>
-      <path d="M1275 600v80" stroke="#C9C5BB" stroke-width="4"/>
-      <rect x="1148" y="640" width="64" height="130" rx="3" fill="#8E8A81" stroke="#C9C5BB" stroke-width="8"/>
-      <circle cx="1198" cy="708" r="4" fill="#C9C5BB"/>
-      <rect x="1350" y="610" width="190" height="160" fill="#A8A59C"/>
-      <path d="M1340 615 L1440 560 L1550 615" fill="#3C4652" stroke="#C9C5BB" stroke-width="10" stroke-linejoin="round"/>
-      <rect x="1375" y="650" width="140" height="120" fill="#B4B1A8" stroke="#C9C5BB" stroke-width="8"/>
-      <path d="M1375 680h140M1375 710h140M1375 740h140" stroke="#C9C5BB" stroke-width="3" opacity=".7"/></g>
-    <g class="after" clip-path="url(#paintClip)">
-      <path d="M980 560 L1180 400 L1380 560 Z" fill="#0F2B4A"/>
-      <rect x="1010" y="555" width="340" height="215" fill="#24649A"/>
-      <path d="M1010 585h340M1010 615h340M1010 645h340M1010 675h340M1010 705h340M1010 735h340" stroke="#1E5585" stroke-width="2"/>
-      <path d="M965 568 L1180 395 L1395 568" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
-      <rect x="1155" y="470" width="50" height="50" fill="#FFD58A" stroke="#FFFFFF" stroke-width="7"/>
-      <path d="M1180 470v50M1155 495h50" stroke="#FFFFFF" stroke-width="4"/>
-      <rect x="1040" y="600" width="90" height="80" fill="#FFD58A" stroke="#FFFFFF" stroke-width="8"/>
-      <path d="M1085 600v80" stroke="#FFFFFF" stroke-width="4"/>
-      <rect x="1230" y="600" width="90" height="80" fill="#FFD58A" stroke="#FFFFFF" stroke-width="8"/>
-      <path d="M1275 600v80" stroke="#FFFFFF" stroke-width="4"/>
-      <rect x="1148" y="640" width="64" height="130" rx="3" fill="#F58232" stroke="#FFFFFF" stroke-width="8"/>
-      <circle cx="1198" cy="708" r="4" fill="#FFFFFF"/>
-      <rect x="1350" y="610" width="190" height="160" fill="#24649A"/>
-      <path d="M1340 615 L1440 560 L1550 615" fill="#0F2B4A" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
-      <rect x="1375" y="650" width="140" height="120" fill="#F2F4F7" stroke="#FFFFFF" stroke-width="8"/>
-      <path d="M1375 680h140M1375 710h140M1375 740h140" stroke="#FFFFFF" stroke-width="3" opacity=".7"/></g>
-    <g class="roller" id="roller" transform="translate(940 0)">
-      <rect x="-9" y="380" width="18" height="400" rx="9" fill="#F58232"/>
-      <rect x="-3" y="360" width="6" height="30" fill="#FFBE45"/>
-    </g>
-    <rect y="768" width="1600" height="6" fill="#F58232" opacity=".9"/>
-  </svg></div>
+  <div class="heroBg" id="heroBg">
+    <div class="heroDrift" id="heroDrift">
+      <div class="stage s1"><img src="img/hero/1-drywall-1600.webp" srcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" sizes="100vw" alt="" fetchpriority="high"></div>
+      <div class="stage s2"><img src="img/hero/2-cabinets-1600.webp" srcset="img/hero/2-cabinets-900.webp 900w, img/hero/2-cabinets-1600.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+      <div class="stage s3"><img src="img/hero/3-finished-1600.webp" srcset="img/hero/3-finished-900.webp 900w, img/hero/3-finished-1600.webp 1600w" sizes="100vw" alt="" decoding="async"></div>
+    </div>
+    <div class="roller" id="roller" aria-hidden="true"></div>
+  </div>
   <div class="heroShade" aria-hidden="true"></div>
   <div class="wrap heroIn">
     <p class="eyebrow light">Residential &amp; commercial painting</p>
     <h1 id="heroH"><span>Beautiful Spaces.</span> <span class="hl">Exceptional Finishes.</span></h1>
     <p class="lead">Transform your home with professional painting and exceptional attention to detail.</p>
-    <div class="ctas"><a class="btn cta lg" href="#estimate">Get a Free Estimate</a><a class="btn ghost lg" href="#work">View Our Work</a></div>
+    <div class="ctas"><a class="btn cta lg glow" href="#estimate">Get a Free Estimate</a><a class="btn ghost lg" href="#work">View Our Work</a></div>
   </div>
-  <span class="artNote" aria-hidden="true">Illustration</span>
+  <div class="heroFoot wrap">
+    <ol class="stages" id="stages" aria-hidden="true"><li class="on">Drywall</li><li>Cabinets</li><li>Finished</li></ol>
+    <button class="replay" id="replay" type="button" aria-label="Replay the transformation" title="Replay the transformation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+    <span class="artNote" id="artNote">Sample photos</span>
+  </div>
 </section>
 
 <section class="sec" id="services" aria-labelledby="servH">
@@ -154,7 +142,7 @@
       <div class="baHandle" aria-hidden="true"><span></span></div>
       <input type="range" min="0" max="100" value="50" aria-label="Compare before and after" id="baRange">
     </div>
-    <p class="note" id="baNote">Illustration only. Real HD Painting projects will appear here.</p>
+    <p class="note" id="baNote">Sample photos. Real HD Painting projects will appear here.</p>
   </div>
 </section>
 
@@ -233,12 +221,12 @@
 </footer>
 <a class="sticky btn cta" href="#estimate" id="sticky">Free Estimate</a>
 
-<script>window.T={"tbc": "To be confirmed", "galEmpty": "Project photo coming soon", "baBefore": "Before", "baAfter": "After", "fName": "Full name", "fOr": "Phone or email is required.", "revEmpty": "Reviews from real HD Painting customers will appear here."};window.LANG="en";</script>
+<script>window.T={"heroNote": "Sample photos", "tbc": "To be confirmed", "galEmpty": "Project photo coming soon", "baBefore": "Before", "baAfter": "After", "fName": "Full name", "fOr": "Phone or email is required.", "revEmpty": "Reviews from real HD Painting customers will appear here."};window.LANG="en";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
 <script src="config.js?v=1" defer></script>
 <script src="errlog.js?v=1" defer></script>
 <script src="api.js?v=1" defer></script>
-<script src="site-config.js?v=1" defer></script>
-<script src="site.js?v=1" defer></script>
+<script src="site-config.js?v=2" defer></script>
+<script src="site.js?v=2" defer></script>
 </body>
 </html>

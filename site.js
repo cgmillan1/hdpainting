@@ -28,19 +28,46 @@
   links.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); links.classList.remove('open'); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { burger.click(); burger.focus(); } });
 
-  /* ---------- hero: real photo if provided, else the house gets painted (about 5 s, once) ---------- */
-  if (HD.heroPhoto) {
-    $('#heroBg').innerHTML = `<img src="${esc(HD.heroPhoto)}" alt="" fetchpriority="high">`; $('.artNote').remove();
-  } else {
-    const rect = $('#paintRect'), roller = $('#roller'), x0 = 940, w = 620;
-    const set = k => { rect.setAttribute('width', w * k); roller.setAttribute('transform', `translate(${x0 + w * k} 0)`); roller.style.opacity = k >= 1 ? 0 : 1; };
-    if (reduce) set(1);
-    else {
-      const dur = 4800, t0 = performance.now() + 700, ease = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-      const tick = n => { const k = Math.max(0, Math.min(1, (n - t0) / dur)); set(ease(k)); if (k < 1) requestAnimationFrame(tick); };
-      roller.style.transition = 'opacity .6s'; requestAnimationFrame(tick);
-    }
+  /* ---------- logo intro, then the room transforms behind the copy ----------
+     Timeline (t = intro lifting, or page ready): copy wave 0-230ms, wipe to cabinets 1100ms, wipe to finished 2900ms, done ~3.9s.
+     Background drift is one slow, steady push-in (no bob). Replay cancels everything in flight before starting again. */
+  const hero = $('.hero'), drift = $('#heroDrift'), roller = $('#roller'), s2 = $('.s2'), s3 = $('.s3');
+  const chips = $$('#stages li'), replay = $('#replay');
+  let running = [], timers = [];
+  const ease = 'cubic-bezier(.65,0,.35,1)';
+  const stopAll = () => { running.forEach(an => an.cancel()); running = []; timers.forEach(clearTimeout); timers = []; };
+  const light = n => chips.forEach((c, i) => c.classList.toggle('on', i <= n));
+  const wipe = (layer, at, dur, n) => {
+    running.push(layer.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: dur, delay: at, easing: ease, fill: 'both' }));
+    running.push(roller.animate([{ transform: 'translateX(0)', opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .9 }, { transform: `translateX(${hero.clientWidth}px)`, opacity: 0 }], { duration: dur, delay: at, easing: ease, fill: 'both' }));
+    timers.push(setTimeout(() => light(n), at + dur * .6));
+  };
+  const playBg = () => {
+    stopAll(); hero.classList.remove('done'); light(0);
+    if (reduce) { hero.classList.add('done'); light(2); return; }
+    replay.disabled = true;
+    running.push(drift.animate([{ transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 6500, easing: 'cubic-bezier(.25,.6,.3,1)', fill: 'both' }));
+    wipe(s2, 1100, 950, 1);
+    wipe(s3, 2900, 1050, 2);
+    timers.push(setTimeout(() => { replay.disabled = false; }, 4000));
+  };
+  const start = () => { document.documentElement.classList.add('go'); playBg(); };
+  replay.addEventListener('click', playBg);
+  const intro = $('#intro');
+  if (document.documentElement.classList.contains('noIntro') || reduce) start();
+  else {
+    let left = false;
+    const leave = () => { if (left) return; left = true; intro.classList.add('out'); start(); setTimeout(() => intro.remove(), 650); };
+    intro.addEventListener('click', leave);
+    setTimeout(leave, 1500);
   }
+  if (!HD.sampleMedia) $('#artNote').remove();
+
+  /* ---------- nav: clear over the hero, solid once the page scrolls ---------- */
+  const nav = $('.nav');
+  const setNav = () => nav.classList.toggle('clear', scrollY < 40 && !links.classList.contains('open'));
+  addEventListener('scroll', setNav, { passive: true }); setNav();
+  burger.addEventListener('click', setNav);
 
   /* ---------- before / after slider ---------- */
   const ba = $('#ba'), range = $('#baRange');
@@ -48,7 +75,7 @@
     const p = HD.beforeAfter[0];
     $('#baB').innerHTML = `<img src="${esc(p.before)}" alt="${esc(T.baBefore)}" loading="lazy">`;
     $('#baA').innerHTML = `<img src="${esc(p.after)}" alt="${esc(T.baAfter)}" loading="lazy">`;
-    $('#baNote').textContent = p[L] || p.en || '';
+    $('#baNote').textContent = (p[L] || p.en || '') + (HD.sampleMedia ? ' · ' + T.heroNote : '');
   }
   const setX = v => ba.style.setProperty('--x', v + '%');
   range.addEventListener('input', () => setX(range.value));
@@ -64,10 +91,16 @@
   const ph = '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 36 L18 16 L26 24 L38 6 L62 36"/><path d="M22 38 L34 28 L46 38"/></svg>';
   const drawGallery = cat => {
     const items = (HD.gallery || []).filter(g => cat === 'all' || g.cat === cat);
-    if (items.length) gal.innerHTML = items.map(g => `<li><figure style="margin:0;height:100%"><img src="${esc(g.src)}" alt="${esc(g[L] || g.en || catName(g.cat))}" loading="lazy"><figcaption>${esc(g[L] || g.en || catName(g.cat))}</figcaption></figure></li>`).join('');
-    else gal.innerHTML = (cat === 'all' ? [...CATS, 'interior'] : [cat, cat, cat]).map(c => `<li class="empty">${ph}<b>${esc(catName(c))}</b><span>${esc(T.galEmpty)}</span></li>`).join('');
+    const real = items.map(g => `<li><figure style="margin:0;height:100%"><img src="${esc(g.src)}" alt="${esc(g[L] || g.en || catName(g.cat))}" loading="lazy">${HD.sampleMedia ? `<span class="sample">${esc(T.heroNote)}</span>` : ''}<figcaption>${esc(g[L] || g.en || catName(g.cat))}</figcaption></figure></li>`);
+    const want = cat === 'all' ? 6 : 3, fill = cat === 'all' ? [...CATS.filter(c => !items.some(g => g.cat === c)), ...CATS] : [cat, cat, cat];
+    const empty = fill.slice(0, Math.max(0, want - real.length)).map(c => `<li class="empty">${ph}<b>${esc(catName(c))}</b><span>${esc(T.galEmpty)}</span></li>`);
+    gal.innerHTML = real.concat(empty).join('');
   };
-  $$('.chip').forEach(b => b.addEventListener('click', () => { $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b)); drawGallery(b.dataset.cat); }));
+  $$('.chip').forEach(b => b.addEventListener('click', () => {
+    $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
+    const go = () => drawGallery(b.dataset.cat);
+    document.startViewTransition && !reduce ? document.startViewTransition(go) : go();
+  }));
   drawGallery('all');
 
   /* ---------- reviews (real ones only) ---------- */

@@ -1,5 +1,5 @@
 /* pwa-kit service worker. Generated: do not hand-edit the version; rerun pwa_kit.py instead. */
-const VERSION = 'f6eb676a06';
+const VERSION = '6f64b83f8f';
 const CACHE = 'shell-' + VERSION;
 const RUNTIME = 'runtime-' + VERSION;
 /* Engine note: static files match their exact ?v= URL so a deploy is picked up at once. Keep when rerunning pwa_kit.py. */
@@ -32,6 +32,12 @@ const PRECACHE = [
   "icons/logo.png",
   "icons/maskable-192.png",
   "icons/maskable-512.png",
+  "img/hero/1-drywall-1600.webp",
+  "img/hero/1-drywall-900.webp",
+  "img/hero/2-cabinets-1600.webp",
+  "img/hero/2-cabinets-900.webp",
+  "img/hero/3-finished-1600.webp",
+  "img/hero/3-finished-900.webp",
   "insights.js",
   "manifest.webmanifest",
   "offline.html",
