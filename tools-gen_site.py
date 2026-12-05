@@ -30,7 +30,7 @@ S = {
        ('talk','Clear communication','You know the schedule, the colors and the next step at every stage.'),
        ('quality','Quality workmanship','Proper surface prep and quality products for a finish that lasts.'),
        ('home','Respect for your home','Floors and furniture covered, work areas cleaned up every day.')],
-  galEy='Our work', galH='Project gallery', galAll='All',
+  galEy='Our work', galH='Featured project', galAll='All', viewAll='View all photos', ctaTileH='Your home could be next', ctaTileP='Tell us about your project.', lbClose='Close', lbPrev='Previous photo', lbNext='Next photo', photos='photos',
   cats=[('interior','Interior'),('exterior','Exterior'),('cabinets','Cabinets'),('commercial','Commercial'),('fence','Fence & Deck')],
   galEmpty='Project photo coming soon',
   procEy='How it works', procH='Our process',
@@ -76,7 +76,7 @@ S = {
        ('talk','Comunicación clara','Usted sabe el horario, los colores y el siguiente paso en cada etapa.'),
        ('quality','Trabajo de calidad','Buena preparación de superficies y productos de calidad para un acabado que dura.'),
        ('home','Respeto por su hogar','Pisos y muebles cubiertos, y el área de trabajo limpia cada día.')],
-  galEy='Nuestro trabajo', galH='Galería de proyectos', galAll='Todos',
+  galEy='Nuestro trabajo', galH='Proyecto destacado', galAll='Todos', viewAll='Ver todas las fotos', ctaTileH='Su casa puede ser la siguiente', ctaTileP='Cuéntenos de su proyecto.', lbClose='Cerrar', lbPrev='Foto anterior', lbNext='Foto siguiente', photos='fotos',
   cats=[('interior','Interior'),('exterior','Exterior'),('cabinets','Gabinetes'),('commercial','Comercial'),('fence','Cercas y decks')],
   galEmpty='Foto del proyecto próximamente',
   procEy='Cómo trabajamos', procH='Nuestro proceso',
@@ -213,7 +213,7 @@ def page(lang):
           "slogan": "Precision in Every Stroke", "areaServed": {"@type": "State", "name": "Utah"},
           "knowsLanguage": ["en", "es"],
           "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t}} for _, t, _ in S['en']['svc']]}
-    strings = {k: s[k] for k in ('heroNote', 'tbc', 'galEmpty', 'baBefore', 'baAfter', 'fName', 'fOr', 'revEmpty')}
+    strings = {k: s[k] for k in ('viewAll', 'ctaTileH', 'ctaTileP', 'photos', 'nCta', 'heroNote', 'tbc', 'galEmpty', 'baBefore', 'baAfter', 'fName', 'fOr', 'revEmpty')}
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -236,7 +236,7 @@ def page(lang):
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/hd.css?v=1">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <link rel="preload" as="image" href="img/hero/1-drywall-1600.webp" imagesrcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" imagesizes="100vw">
 <script>try{{var d=document.documentElement;if(sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}}catch(e){{}}</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -248,7 +248,7 @@ def page(lang):
   <div class="wrap navIn">
     <a class="logo" href="{'./' if lang == 'en' else 'es.html'}" aria-label="HD Painting, {e(s['nHome'])}"><img class="lgDark" src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"><img class="lgLight" src="brand/hd-logo-horizontal-white.svg" alt="" width="250" height="44"></a>
     <nav id="navLinks" aria-label="Main">
-      <a href="#top">{e(s['nHome'])}</a><a href="#services">{e(s['nServ'])}</a><a href="#work">{e(s['nWork'])}</a><a href="#about">{e(s['nAbout'])}</a><a href="#contact">{e(s['nContact'])}</a>
+      <a href="#top">{e(s['nHome'])}</a><a href="#services">{e(s['nServ'])}</a><a href="#projects">{e(s['nWork'])}</a><a href="#about">{e(s['nAbout'])}</a><a href="#contact">{e(s['nContact'])}</a>
       <a class="lang" href="{s['otherHref']}" hreflang="{other_lang}" lang="{other_lang}">{e(s['other'])}</a>
     </nav>
     <a class="btn cta navCta" href="#estimate">{e(s['nCta'])}</a>
@@ -271,7 +271,7 @@ def page(lang):
     <p class="eyebrow light">{e(s['eyebrow'])}</p>
     <h1 id="heroH"><span>{e(s['h1a'])}</span> <span class="hl">{e(s['h1b'])}</span></h1>
     <p class="lead">{e(s['lead'])}</p>
-    <div class="ctas"><a class="btn cta lg glow" href="#estimate">{e(s['cta1'])}</a><a class="btn ghost lg" href="#work">{e(s['cta2'])}</a></div>
+    <div class="ctas"><a class="btn cta lg glow" href="#estimate">{e(s['cta1'])}</a><a class="btn ghost lg" href="#projects">{e(s['cta2'])}</a></div>
   </div>
   <div class="heroFoot wrap">
     <ol class="stages" id="stages" aria-hidden="true"><li class="on">{e(s['stg'][0])}</li><li>{e(s['stg'][1])}</li><li>{e(s['stg'][2])}</li></ol>
@@ -309,13 +309,18 @@ def page(lang):
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="galH">
+<section class="sec alt" id="projects" aria-labelledby="galH">
   <div class="wrap">
     <div class="head rv"><p class="eyebrow">{e(s['galEy'])}</p><h2 id="galH">{e(s['galH'])}</h2></div>
-    <div class="chips" role="group" aria-label="{e(s['galH'])}">{chips}</div>
-    <ul class="gallery" id="gallery" aria-live="polite"></ul>
+    <div id="projectsList"></div>
   </div>
 </section>
+<dialog class="lb" id="lb" aria-label="{e(s['galH'])}">
+  <figure><img id="lbImg" alt=""><figcaption><b id="lbRoom"></b><span id="lbCount"></span></figcaption></figure>
+  <button class="lbBtn lbX" type="button" data-lb="close" aria-label="{e(s['lbClose'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lbBtn lbP" type="button" data-lb="prev" aria-label="{e(s['lbPrev'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="lbBtn lbN" type="button" data-lb="next" aria-label="{e(s['lbNext'])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</dialog>
 
 <section class="sec dark" aria-labelledby="procH">
   <div class="wrap">
@@ -369,7 +374,7 @@ def page(lang):
 <footer class="foot">
   <div class="wrap footGrid">
     <div><img src="brand/hd-logo-horizontal-white.svg" alt="HD Painting" width="230" height="40" loading="lazy"><p class="tag">{e(s['whyH'])}</p></div>
-    <div><h3>{e(s['ftNav'])}</h3><ul><li><a href="#services">{e(s['nServ'])}</a></li><li><a href="#work">{e(s['nWork'])}</a></li><li><a href="#about">{e(s['nAbout'])}</a></li><li><a href="#estimate">{e(s['nCta'])}</a></li></ul></div>
+    <div><h3>{e(s['ftNav'])}</h3><ul><li><a href="#services">{e(s['nServ'])}</a></li><li><a href="#projects">{e(s['nWork'])}</a></li><li><a href="#about">{e(s['nAbout'])}</a></li><li><a href="#estimate">{e(s['nCta'])}</a></li></ul></div>
     <div><h3>{e(s['ftServ'])}</h3><ul>{foot_svc}</ul></div>
     <div><h3>{e(s['ftContact'])}</h3><ul id="footContact"></ul><h3>{e(s['ftAreas'])}</h3><ul id="footAreas"></ul><h3>{e(s['ftFollow'])}</h3><ul class="soc" id="footSoc"></ul></div>
   </div>
@@ -382,8 +387,8 @@ def page(lang):
 <script src="config.js?v=1" defer></script>
 <script src="errlog.js?v=1" defer></script>
 <script src="api.js?v=1" defer></script>
-<script src="site-config.js?v=2" defer></script>
-<script src="site.js?v=2" defer></script>
+<script src="site-config.js?v=3" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>
 '''

@@ -85,23 +85,48 @@
     }, { threshold: .6 }); o.observe(ba);
   }
 
-  /* ---------- gallery ---------- */
-  const gal = $('#gallery'), CATS = ['interior', 'exterior', 'cabinets', 'commercial', 'fence'];
-  const catName = c => { const b = $(`.chip[data-cat="${c}"]`); return b ? b.textContent : c; };
-  const ph = '<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 36 L18 16 L26 24 L38 6 L62 36"/><path d="M22 38 L34 28 L46 38"/></svg>';
-  const drawGallery = cat => {
-    const items = (HD.gallery || []).filter(g => cat === 'all' || g.cat === cat);
-    const real = items.map(g => `<li><figure style="margin:0;height:100%"><img src="${esc(g.src)}" alt="${esc(g[L] || g.en || catName(g.cat))}" loading="lazy">${HD.sampleMedia ? `<span class="sample">${esc(T.heroNote)}</span>` : ''}<figcaption>${esc(g[L] || g.en || catName(g.cat))}</figcaption></figure></li>`);
-    const want = cat === 'all' ? 6 : 3, fill = cat === 'all' ? [...CATS.filter(c => !items.some(g => g.cat === c)), ...CATS] : [cat, cat, cat];
-    const empty = fill.slice(0, Math.max(0, want - real.length)).map(c => `<li class="empty">${ph}<b>${esc(catName(c))}</b><span>${esc(T.galEmpty)}</span></li>`);
-    gal.innerHTML = real.concat(empty).join('');
+  /* ---------- featured project(s): mosaic + CTA tile + photo viewer ---------- */
+  const projs = (HD.projects || []).filter(p => p.photos && p.photos.length);
+  const box = $('#projectsList');
+  const zoomI = '<span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>';
+  if (!projs.length) $('#projects').hidden = true;
+  box.innerHTML = projs.map((p, pi) => {
+    const t = p[L] || p.en, tags = (p.tags && (p.tags[L] || p.tags.en)) || [];
+    const tiles = p.photos.map((ph, i) => { const room = ph.room ? (ph.room[L] || ph.room.en) : ''; return `<button type="button" class="tile${ph.wide ? ' wide' : ''}" data-p="${pi}" data-i="${i}" aria-label="${esc(room || t.title)}, ${i + 1} / ${p.photos.length}" style="--d:${Math.round(i * 60 * (1 - i * .06))}ms"><img src="${esc(ph.src)}" alt="${esc(room)}" loading="lazy" decoding="async"><span class="room">${esc(room)}</span>${zoomI}</button>`; }).join('');
+    const cta = pi === 0 ? `<a class="ctaTile" href="#estimate" style="--d:${p.photos.length * 45}ms"><b>${esc(T.ctaTileH)}</b><span>${esc(T.ctaTileP)}</span><em>${esc(T.nCta)} &rarr;</em></a>` : '';
+    return `<article class="proj"><div class="projHead rv"><div><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p>${tags.length ? `<ul class="tags">${tags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
+      <button type="button" class="btn line" data-p="${pi}" data-i="0">${esc(T.viewAll)} · ${p.photos.length} ${esc(T.photos)}</button></div>
+      <div class="bento">${tiles}${cta}</div></article>`;
+  }).join('');
+  if ('IntersectionObserver' in window && !reduce) {
+    const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); bo.unobserve(e.target); } }), { threshold: .15 });
+    $$('.bento').forEach(n => bo.observe(n));
+  } else $$('.bento').forEach(n => n.classList.add('in'));
+
+  /* viewer: arrows, swipe, Esc (native dialog), focus returns to the tile that opened it */
+  const lb = $('#lb'), lbImg = $('#lbImg');
+  let cur = { p: 0, i: 0 }, opener = null;
+  const show = (dir = 0) => {
+    const p = projs[cur.p], ph = p.photos[cur.i];
+    lbImg.src = ph.src; lbImg.alt = ph.room ? (ph.room[L] || ph.room.en) : '';
+    $('#lbRoom').textContent = lbImg.alt; $('#lbCount').textContent = `${cur.i + 1} / ${p.photos.length}`;
+    if (dir && !reduce) { lbImg.style.setProperty('--dx', dir * 14 + 'px'); lbImg.classList.remove('swap'); void lbImg.offsetWidth; lbImg.classList.add('swap'); }
   };
-  $$('.chip').forEach(b => b.addEventListener('click', () => {
-    $$('.chip').forEach(x => x.setAttribute('aria-pressed', x === b));
-    const go = () => drawGallery(b.dataset.cat);
-    document.startViewTransition && !reduce ? document.startViewTransition(go) : go();
-  }));
-  drawGallery('all');
+  const step = d => { const n = projs[cur.p].photos.length; cur.i = (cur.i + d + n) % n; show(d); };
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b || !lb.showModal) return;
+    opener = b; cur = { p: +b.dataset.p, i: +b.dataset.i }; show(); lb.showModal();
+  });
+  lb.addEventListener('click', e => {
+    const b = e.target.closest('[data-lb]');
+    if (b) { b.dataset.lb === 'close' ? lb.close() : step(b.dataset.lb === 'next' ? 1 : -1); }
+    else if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+  lb.addEventListener('close', () => opener && opener.focus());
+  let sx = null;
+  lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); sx = null; });
 
   /* ---------- reviews (real ones only) ---------- */
   const rv = $('#reviews'), revs = HD.reviews || [];

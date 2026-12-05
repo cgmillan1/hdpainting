@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/hd.css?v=1">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=3">
 <link rel="preload" as="image" href="img/hero/1-drywall-1600.webp" imagesrcset="img/hero/1-drywall-900.webp 900w, img/hero/1-drywall-1600.webp 1600w" imagesizes="100vw">
 <script>try{var d=document.documentElement;if(sessionStorage.getItem('hdIntro')||matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('noIntro');sessionStorage.setItem('hdIntro','1')}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HousePainter", "name": "HD Painting", "url": "https://cgmillan1.github.io/hdpainting/", "logo": "https://cgmillan1.github.io/hdpainting/brand/hd-emblem-512.png", "image": "https://cgmillan1.github.io/hdpainting/brand/hd-emblem-512.png", "slogan": "Precision in Every Stroke", "areaServed": {"@type": "State", "name": "Utah"}, "knowsLanguage": ["en", "es"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Interior Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Exterior Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Cabinet Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Painting"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Fence & Deck Staining"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Drywall Repair"}}]}</script>
@@ -60,7 +60,7 @@
   <div class="wrap navIn">
     <a class="logo" href="./" aria-label="HD Painting, Home"><img class="lgDark" src="brand/hd-logo-horizontal.svg" alt="HD Painting" width="250" height="44"><img class="lgLight" src="brand/hd-logo-horizontal-white.svg" alt="" width="250" height="44"></a>
     <nav id="navLinks" aria-label="Main">
-      <a href="#top">Home</a><a href="#services">Services</a><a href="#work">Our Work</a><a href="#about">About Us</a><a href="#contact">Contact</a>
+      <a href="#top">Home</a><a href="#services">Services</a><a href="#projects">Our Work</a><a href="#about">About Us</a><a href="#contact">Contact</a>
       <a class="lang" href="es.html" hreflang="es" lang="es">Español</a>
     </nav>
     <a class="btn cta navCta" href="#estimate">Get a Free Estimate</a>
@@ -83,7 +83,7 @@
     <p class="eyebrow light">Residential &amp; commercial painting</p>
     <h1 id="heroH"><span>Beautiful Spaces.</span> <span class="hl">Exceptional Finishes.</span></h1>
     <p class="lead">Transform your home with professional painting and exceptional attention to detail.</p>
-    <div class="ctas"><a class="btn cta lg glow" href="#estimate">Get a Free Estimate</a><a class="btn ghost lg" href="#work">View Our Work</a></div>
+    <div class="ctas"><a class="btn cta lg glow" href="#estimate">Get a Free Estimate</a><a class="btn ghost lg" href="#projects">View Our Work</a></div>
   </div>
   <div class="heroFoot wrap">
     <ol class="stages" id="stages" aria-hidden="true"><li class="on">Drywall</li><li>Cabinets</li><li>Finished</li></ol>
@@ -153,13 +153,18 @@
   </div>
 </section>
 
-<section class="sec alt" aria-labelledby="galH">
+<section class="sec alt" id="projects" aria-labelledby="galH">
   <div class="wrap">
-    <div class="head rv"><p class="eyebrow">Our work</p><h2 id="galH">Project gallery</h2></div>
-    <div class="chips" role="group" aria-label="Project gallery"><button type="button" class="chip" aria-pressed="true" data-cat="all">All</button><button type="button" class="chip" aria-pressed="false" data-cat="interior">Interior</button><button type="button" class="chip" aria-pressed="false" data-cat="exterior">Exterior</button><button type="button" class="chip" aria-pressed="false" data-cat="cabinets">Cabinets</button><button type="button" class="chip" aria-pressed="false" data-cat="commercial">Commercial</button><button type="button" class="chip" aria-pressed="false" data-cat="fence">Fence &amp; Deck</button></div>
-    <ul class="gallery" id="gallery" aria-live="polite"></ul>
+    <div class="head rv"><p class="eyebrow">Our work</p><h2 id="galH">Featured project</h2></div>
+    <div id="projectsList"></div>
   </div>
 </section>
+<dialog class="lb" id="lb" aria-label="Featured project">
+  <figure><img id="lbImg" alt=""><figcaption><b id="lbRoom"></b><span id="lbCount"></span></figcaption></figure>
+  <button class="lbBtn lbX" type="button" data-lb="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lbBtn lbP" type="button" data-lb="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="lbBtn lbN" type="button" data-lb="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+</dialog>
 
 <section class="sec dark" aria-labelledby="procH">
   <div class="wrap">
@@ -213,7 +218,7 @@
 <footer class="foot">
   <div class="wrap footGrid">
     <div><img src="brand/hd-logo-horizontal-white.svg" alt="HD Painting" width="230" height="40" loading="lazy"><p class="tag">Precision in every stroke</p></div>
-    <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#work">Our Work</a></li><li><a href="#about">About Us</a></li><li><a href="#estimate">Get a Free Estimate</a></li></ul></div>
+    <div><h3>Explore</h3><ul><li><a href="#services">Services</a></li><li><a href="#projects">Our Work</a></li><li><a href="#about">About Us</a></li><li><a href="#estimate">Get a Free Estimate</a></li></ul></div>
     <div><h3>Services</h3><ul><li><a href="#services">Interior Painting</a></li><li><a href="#services">Exterior Painting</a></li><li><a href="#services">Cabinet Painting</a></li><li><a href="#services">Commercial Painting</a></li><li><a href="#services">Fence &amp; Deck Staining</a></li><li><a href="#services">Drywall Repair</a></li></ul></div>
     <div><h3>Contact</h3><ul id="footContact"></ul><h3>Service areas</h3><ul id="footAreas"></ul><h3>Follow us</h3><ul class="soc" id="footSoc"></ul></div>
   </div>
@@ -221,12 +226,12 @@
 </footer>
 <a class="sticky btn cta" href="#estimate" id="sticky">Free Estimate</a>
 
-<script>window.T={"heroNote": "Sample photos", "tbc": "To be confirmed", "galEmpty": "Project photo coming soon", "baBefore": "Before", "baAfter": "After", "fName": "Full name", "fOr": "Phone or email is required.", "revEmpty": "Reviews from real HD Painting customers will appear here."};window.LANG="en";</script>
+<script>window.T={"viewAll": "View all photos", "ctaTileH": "Your home could be next", "ctaTileP": "Tell us about your project.", "photos": "photos", "nCta": "Get a Free Estimate", "heroNote": "Sample photos", "tbc": "To be confirmed", "galEmpty": "Project photo coming soon", "baBefore": "Before", "baAfter": "After", "fName": "Full name", "fOr": "Phone or email is required.", "revEmpty": "Reviews from real HD Painting customers will appear here."};window.LANG="en";</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous" defer></script>
 <script src="config.js?v=1" defer></script>
 <script src="errlog.js?v=1" defer></script>
 <script src="api.js?v=1" defer></script>
-<script src="site-config.js?v=2" defer></script>
-<script src="site.js?v=2" defer></script>
+<script src="site-config.js?v=3" defer></script>
+<script src="site.js?v=3" defer></script>
 </body>
 </html>
