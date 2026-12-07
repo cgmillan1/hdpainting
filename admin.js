@@ -23,6 +23,8 @@ S.addText({
   lOpen: 'Open', lNone: 'No leads in this stage.'
 });
 S.addText({ uiContact: 'Contactar', uiMore: 'Más opciones', uiDocsList: 'Documentos del proyecto' }, { uiContact: 'Contact', uiMore: 'More options', uiDocsList: 'Project documents' });
+S.addText({ tdT: 'Pendientes de hoy', invoiceBtn: 'Factura', receiptBtn: 'Recibo', tdOk: 'Todo al día', tdOkSub: 'No hay nada pendiente en tus proyectos.', ckNow: 'Ahora', afStep: '{s}: terminado', afPay: 'Pago de {a} guardado', afPhoto: 'Subir foto de esto', afPhotoSub: 'El cliente la ve en su portal', afPhotoText: 'Terminamos: {s}.', afWa: 'Avisarle a {n} por WhatsApp', afWaSub: 'El mensaje ya va escrito con su link', afNoPhone: 'Agrega el teléfono del cliente para avisarle por WhatsApp.', afDone: 'Listo', waStep: 'Hola {n}, terminamos: {s}. Puedes ver las fotos y el avance aquí: {l}', waPay: 'Hola {n}, recibimos tu pago de {a}. ¡Gracias! Tu recibo y el avance están aquí: {l}', qaExpenseSub: 'Material, mano de obra u otro', payAll: 'Todo', stageN: 'Etapa {n}', paidOf: 'Pagado {a} de {b}', stillDue: 'Falta {a}', paidFull: 'Pagado completo', logPayBtn: 'Registrar pago', mat: 'Material', lab: 'Mano de obra', noSplit: 'Sin separar', doneEdit: 'Listo', noMs: 'Todavía no hay etapas de pago.', logOtherPay: 'Registrar otro pago', half: 'La mitad', whereGoes: '¿A dónde va el dinero?', spEst: 'Según el estimado ({p}% material)', spMat: 'Todo material', spLab: 'Todo mano de obra', spCustom: 'Yo lo divido', savePay: 'Guardar pago', savingPay: 'Guardando y creando el recibo…', willBeFull: 'Con esto la etapa queda pagada completa.', willBePart: 'Pago parcial: faltarán {a} de esta etapa.', payOkRcpt: 'Pago guardado. El recibo quedó guardado en el historial.', saveErr: 'No se pudo guardar. Revisa la conexión e inténtalo otra vez.', tgDash: 'Resumen', tgMoney: 'Dinero', tgWork: 'Obra', tgDocs: 'Docs', tgMsgs: 'Mensajes', tgClient: 'Cliente', ts_estimate: 'Estimado', ts_pays: 'Pagos', ts_money: 'Gastos', ts_changes: 'Cambios', ts_progress: 'Avance', ts_materials: 'Materiales', sharePortal: 'Compartir', copyLink: 'Copiar enlace del portal', sendWa: 'Mandar por WhatsApp', sendSms: 'Mandar por texto', sendMail: 'Mandar por correo', openPortal: 'Ver como el cliente', addContact: 'Agregar teléfono o correo', noEstYet: 'Sin estimado todavía', uiSummary: 'Resumen', uiNeeds: 'Próximos pasos', uiAddExpense: '+ Registrar gasto', uiAddPay: '+ Registrar pago', uiCompanyData: 'Datos de la empresa y comisión' }, { tdT: 'To do today', invoiceBtn: 'Invoice', receiptBtn: 'Receipt', tdOk: 'All caught up', tdOkSub: 'Nothing pending on your projects.', ckNow: 'Now', afStep: '{s}: done', afPay: 'Payment of {a} saved', afPhoto: 'Post a photo of this', afPhotoSub: 'The client sees it in their portal', afPhotoText: 'Done: {s}.', afWa: 'Let {n} know on WhatsApp', afWaSub: 'The message is ready with their link', afNoPhone: 'Add the client phone to message them on WhatsApp.', afDone: 'Done', waStep: 'Hi {n}, we finished: {s}. See the photos and progress here: {l}', waPay: 'Hi {n}, we received your payment of {a}. Thank you! Your receipt and progress are here: {l}', qaExpenseSub: 'Materials, labor or other', payAll: 'All', stageN: 'Stage {n}', paidOf: 'Paid {a} of {b}', stillDue: '{a} left', paidFull: 'Paid in full', logPayBtn: 'Log payment', mat: 'Materials', lab: 'Labor', noSplit: 'Not split', doneEdit: 'Done', noMs: 'No payment stages yet.', logOtherPay: 'Log another payment', half: 'Half', whereGoes: 'Where does the money go?', spEst: 'Like the estimate ({p}% materials)', spMat: 'All materials', spLab: 'All labor', spCustom: 'I will split it', savePay: 'Save payment', savingPay: 'Saving and making the receipt…', willBeFull: 'This pays the stage in full.', willBePart: 'Partial payment: {a} of this stage will still be due.', payOkRcpt: 'Payment saved. The receipt is saved in the history.', saveErr: 'Could not save. Check the connection and try again.', tgDash: 'Overview', tgMoney: 'Money', tgWork: 'Work', tgDocs: 'Docs', tgMsgs: 'Messages', tgClient: 'Client', ts_estimate: 'Estimate', ts_pays: 'Payments', ts_money: 'Expenses', ts_changes: 'Changes', ts_progress: 'Progress', ts_materials: 'Materials', sharePortal: 'Share', copyLink: 'Copy portal link', sendWa: 'Send by WhatsApp', sendSms: 'Send by text', sendMail: 'Send by email', openPortal: 'See it as the client', addContact: 'Add phone or email', noEstYet: 'No estimate yet', uiSummary: 'Summary', uiNeeds: 'Next steps', uiAddExpense: '+ Log expense', uiAddPay: '+ Log payment', uiCompanyData: 'Company details and commission' });
+S.addText({ bigExp: 'Anotar gasto o recibo' }, { bigExp: 'Log expense or receipt' });
 const m0 = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(Math.round(+n || 0));
 const stat = (l, v, cls = '', e = '') => `<div class="st ${cls}"><small>${l}</small><b>${typeof v === 'number' ? m0(v) : v}</b>${e ? `<em>${e}</em>` : ''}</div>`;
 const line = (l, v, cls = '', e = '') => `<div class="ln ${cls}"><span>${l}${e ? ` <em>${e}</em>` : ''}</span><b>${typeof v === 'number' ? m0(v) : v}</b></div>`;
@@ -144,7 +146,7 @@ function pushPrompt() {
 }
 function settingsView() {
   const back = `<button class="btn2" data-hv="projects">${t('back')}</button>`;
-  const company = isAdmin() ? `<div class="card ed"><h2>${t('settings')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></div>` : '';
+  const company = isAdmin() ? `<div class="card ed"><h2>${t('settings')}</h2><div class="grid2" style="margin-top:12px"><label>${t('company')}${fld('settings', settings, 'company')}</label><label>${t('cname')}${fld('settings', settings, 'contact_name')}</label><label>${t('phone')}${fld('settings', settings, 'phone', 'tel')}</label><label>WhatsApp${fld('settings', settings, 'whatsapp', 'tel')}</label><label>${t('email')}${fld('settings', settings, 'email', 'email')}</label><label>${t('sharePct')}${fld('settings', { ...settings, share_pct: pct() }, 'share_pct', 'number')}</label></div><p class="hint">${t('shareHint')}</p></div>` : '';
   return topbar() + `<main class="${staff() ? 'withnav' : ''}"><div class="wrap"><div class="secthead"><h1>${t('settingsNav')}</h1>${staff() ? '' : back}</div>
   ${S.canInstall && S.canInstall() ? `<div class="card incard"><img src="icons/apple-touch-icon.png" alt="" width="44" height="44"><div><b>${t('inT')}</b><p class="sub" style="margin:2px 0 6px">${t(/iPhone|iPad/.test(navigator.userAgent) ? 'inSAdmin' : 'inS')}</p><button class="btn2" data-inshow>${t('inHow')}</button></div></div>` : ''}${pushCard()}${company}${isAdmin() ? teamCard() : ''}${accountCard()}
   <div class="card"><h2>${t('lang')}</h2><div style="margin-top:10px">${S.langSeg()}</div></div>
@@ -165,14 +167,16 @@ function home() {
   const up = B.flatMap(b => b.steps.filter(s => !s.done && s.due_date && s.due_date <= lim).map(s => ({ ...s, pt: b.project.title, late: s.due_date < today }))).sort((a, b) => a.due_date.localeCompare(b.due_date));
   return topbar() + `<main class="withnav"><div class="wrap">
   <div class="secthead"><h1>${t('projects')}</h1>${creating ? '' : `<button class="primary" data-newp>${t('newProject')}</button>`}</div>
-  ${homeTools()}${recv ? recvForm() : ''}
   ${creating ? newForm() : ''}
+  ${B.length && !creating ? todayCard() : ''}
+  ${B.length && !creating && window.AppQuick ? AppQuick.home() : ''}
+  ${homeTools()}${recv ? recvForm() : ''}
   ${B.length ? `<div class="filters" role="group" aria-label="${t('status')}">${['all', ...STATUSES].map(s => `<button data-pf="${s}" class="${pfilter === s ? 'on' : ''}" aria-pressed="${pfilter === s}">${s === 'all' ? t('all') : t('st_' + s)} <span class="cnt">${s === 'all' ? AP.length : count(s)}</span></button>`).join('')}</div>` : ''}
   ${B.length && contractors().length ? `<div class="filters" role="group" aria-label="${t('assignedTo')}">${[['all', t('everyone')], ...contractors().map(m => [m.user_id, m.name]), ['none', t('unassigned')]].map(([v, l]) => `<button data-af="${v}" class="${afilter === v ? 'on' : ''}" aria-pressed="${afilter === v}">${esc(l)} <span class="cnt">${AP.filter(b => v === 'all' || (v === 'none' ? !b.project.assigned_to : b.project.assigned_to === v)).length}</span></button>`).join('')}</div>` : ''}
   ${pushPrompt()}
   
-  ${B.length ? `<section class="card sum"><div class="sts">${stat(t('receivable'), sum('bal'))}${stat(t('profit'), sum('profit'), sum('profit') < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>
-  ${showShare() ? (() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }, 'share-home'); })() : ''}</section>` : ''}
+  ${B.length ? `<details class="card fold moneyfold"${fo('hm')}><summary><span class="mf"><small>${t('receivable')}</small><b>${m0(sum('bal'))}</b></span><span class="mf"><small>${t('profit')}</small><b class="${sum('profit') < 0 ? 'neg' : 'pos'}">${m0(sum('profit'))}</b></span></summary><div class="lns">${line(t('contracts'), sum('tot'))}${line(t('collected'), sum('paid'))}${line(t('spent'), sum('spent'))}</div>
+  ${showShare() ? (() => { const sh = cs.map(shareOf), tot = k => sh.reduce((x, y) => x + y[k], 0); return shareFold({ s: tot('s'), earned: tot('earned'), pending: tot('pending'), after: tot('after') }, 'share-home'); })() : ''}</details>` : ''}
   ${(() => { const n = B.filter(b => rvOf(b.project) === 'review').length; return n ? `<button class="card rvbanner" data-hv="review"><b>${t(n === 1 ? 'nReview1' : 'nReview').replace('{n}', n)}</b><span>${t('reviewBtn')} →</span></button>` : ''; })()}
   ${budgetAlerts()}
   ${leadsCard()}
@@ -217,6 +221,56 @@ const LSTAGES = ['new', 'contacted', 'quoted', 'won', 'lost', 'archived'];
 const LOPEN = ['new', 'contacted', 'quoted'];
 const plusDays = n => new Date(Date.now() + n * 864e5 - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const leadDue = l => LOPEN.includes(l.status) && l.next_follow_up && l.next_follow_up <= S.today();
+// ---- What's next (project) and To do today (home): same logic, S.todo in shared.js ----
+const NXI = { msg: '<path d="M4 5h16v11H8l-4 4z"/>', sign: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', co: '<path d="M12 5v14M5 12h14"/>', pay: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', step: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', est: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>', done: '<path d="m6 12 4 4 8-9"/>' };
+const NXORD = { msg: 0, co: 1, sign: 2, pay: 3, step: 4, est: 5 };
+let TODAY = [];
+function todayCard() {
+  TODAY = B.flatMap(b => S.todo(b, 'owner').filter(x => !x.ok && (x.k !== 'step' || x.late)).map(x => ({ ...x, b }))).sort((a, b) => NXORD[a.k] - NXORD[b.k]);
+  if (!TODAY.length) return `<section class="card todo ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI.done}</svg></span><div><b>${t('tdOk')}</b><small>${t('tdOkSub')}</small></div></section>`;
+  return `<section class="card todo"><h2>${t('tdT')} <span class="cnt">${TODAY.length}</span></h2>${TODAY.slice(0, 6).map((x, i) => `<button class="tdrow" data-td="${i}"><span class="nx-ico k-${x.k}${x.late ? ' late' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[x.k]}</svg></span><span class="td-t"><b>${esc(x.txt)}</b><small>${esc(x.b.project.client_name || x.b.project.title)}${x.sub ? ' · ' + esc(x.sub) : ''}</small></span><span class="td-go" aria-hidden="true">›</span></button>`).join('')}${TODAY.length > 6 ? `<p class="sub">+${TODAY.length - 6}</p>` : ''}</section>`;
+}
+function nextCard() {
+  const L = S.todo(cur, 'owner'), x = L[0];
+  if (x.ok) return `<section class="card nxcard ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI.done}</svg></span><div><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></div></section>`;
+  return `<section class="card nxcard"><small class="nx-lab">${t('nxT')}</small><div class="nx-main"><span class="nx-ico k-${x.k}${x.late ? ' late' : ''}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[x.k]}</svg></span><div><b>${esc(x.txt)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</div></div><button class="primary nx-btn" data-nx="0">${esc(x.btn)}</button>
+  ${L.slice(1, 3).map((y, i) => `<button class="nx-more" data-nx="${i + 1}"><span class="nx-ico sm k-${y.k}" aria-hidden="true"><svg viewBox="0 0 24 24">${NXI[y.k]}</svg></span><span>${esc(y.txt)}</span><span aria-hidden="true">›</span></button>`).join('')}</section>`;
+}
+function runTodo(x, b) {
+  if (!x || !x.go) return;
+  if (b && (!cur || cur.project.id !== b.project.id || view !== 'project')) { ctab = x.go.tab || 'dash'; openProject(b.project.id); }
+  else { ctab = x.go.tab || ctab; render(); scrollTo(0, 0); }
+  if (x.go.act === 'pay') return paySheet(x.go.id || null);
+  if (x.go.act === 'step') return stepDone(x.go.id);
+  if (window.AppQuick) AppQuick.focus(x.go.sel || '');
+}
+// ---- Finish a step, then: photo and let the client know ----
+async function stepDone(id, done = true) {
+  const st = cur.steps.find(s => s.id === id); if (!st) return;
+  const prev = !!st.done; st.done = done; render();
+  try { await API.update('steps', id, { done }); } catch (er) { st.done = prev; render(); return fail(er); }
+  if (done) afterSheet('step', st);
+}
+function waLink(p, text) {
+  const ph = S.intl(p.client_phone || '');
+  return ph ? `https://wa.me/${ph}?text=${encodeURIComponent(text)}` : '';
+}
+function afterSheet(kind, data) {
+  const p = cur.project, who = (p.client_name || '').replace(/\s*\(.*\)\s*$/, '').split(' ')[0] || '', link = clientLink(p);
+  const msg = kind === 'step' ? t('waStep').replace('{n}', who).replace('{s}', data.title || '').replace('{l}', link) : t('waPay').replace('{n}', who).replace('{a}', m0(data.amount)).replace('{l}', link);
+  const wa = waLink(p, msg.replace(/\s+,/, ','));
+  const el = document.createElement('div'); el.className = 'insheet aftsheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'af-h');
+  el.innerHTML = `<div class="in-box"><div class="af-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></div><h2 id="af-h">${esc(kind === 'step' ? t('afStep').replace('{s}', data.title || '') : t('afPay').replace('{a}', m0(data.amount)))}</h2>
+    <div class="af-acts">${kind === 'step' ? `<button class="bigact" data-aft="photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>${t('afPhoto')}</b><small>${t('afPhotoSub')}</small></span></button>` : ''}
+    ${wa ? `<a class="bigact wa" href="${esc(wa)}" target="_blank" rel="noopener" data-aft="wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg><span><b>${t('afWa').replace('{n}', esc(who || t('client')))}</b><small>${t('afWaSub')}</small></span></a>` : `<p class="sub">${t('afNoPhone')}</p>`}</div>
+    <div class="in-acts"><button class="btn2" data-aft="close">${t('afDone')}</button></div></div>`;
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.addEventListener('click', e => { const b = e.target.closest('[data-aft]'); if (e.target === el) return close(); if (!b) return;
+    if (b.dataset.aft === 'photo') { close(); ctab = 'progress'; render(); setTimeout(() => { const n = $('#nu'); if (n) { n.value = t('afPhotoText').replace('{s}', data.title || ''); n.scrollIntoView({ block: 'center' }); n.focus({ preventScroll: true }); } const f = $('#nuf'); if (f) f.closest('label').classList.add('qhit'); }, 80); }
+    else close(); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  document.body.appendChild(el); setTimeout(() => { const f = el.querySelector('.bigact'); f && f.focus(); }, 60);
+}
 const leadCounts = () => ({ fresh: leads.filter(l => l.status === 'new').length, due: leads.filter(leadDue).length });
 function leadsCard() {
   const { fresh, due } = leadCounts();
@@ -268,7 +322,7 @@ function project() {
     : { progress: cProgress, photos: cPhotos, checks: cChecks, logs: cLogs, materials: cMats, messages: cMsgs, info: cInfo };
   const TN = { photos: 'photosTab', checks: 'checksTab', logs: 'logsTab', review: 'review' };
   if (!tabs[ctab]) ctab = Object.keys(tabs)[0];
-  const GR = staff() ? [['g_sum', ['dash', 'review']], ['g_money', ['estimate', 'money', 'pays', 'changes']], ['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['g_client', ['project', 'docs', 'messages']]]
+  const GR = staff() ? [['g_sum', ['dash', 'review']], ['g_money', ['pays', 'money', 'changes', 'estimate']], ['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['g_client', ['project', 'docs', 'messages']]]
     : [['g_work', ['progress', 'photos', 'checks', 'logs', 'materials']], ['messages', ['messages']], ['info', ['info']]];
   const groups = GR.map(([g, ks]) => [g, ks.filter(k => tabs[k])]).filter(([, ks]) => ks.length);
   const curG = groups.find(([, ks]) => ks.includes(ctab)) || groups[0];
@@ -316,9 +370,9 @@ function cInfo() {
 function cDash() {
   const c = S.calc(cur);
   const banner = stOf(cur.project) === 'estimate_accepted' && !cur.documents.some(x => x.kind === 'contract' && x.status !== 'void') ? `<div class="card" style="border-color:var(--cu);display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="flex:1 1 260px">${t('contractBanner')}</b><button class="primary" data-ctab="docs">${t('goDocs')}</button></div>` : '';
-  return banner + `<section class="card sum"><div class="sts">${stat(t('receivable'), c.bal)}${stat(t('profit'), c.profit, c.profit < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contract'), c.tot)}${line(t('collected'), c.paid)}</div>
+  return nextCard() + banner + `<div class="bigacts"><button class="bigact pay" data-paysheet="${(c.ms.find(m => m.st === 'next' || m.st === 'partial') || {}).id || ''}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span><b>${t('logPayBtn')}</b><small>${c.bal > 0 ? t('stillDue').replace('{a}', m0(c.bal)) : t('paidFull')}</small></span></button><button class="bigact exp" data-goexp><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>${t('bigExp')}</b><small>${t('qaExpenseSub')}</small></span></button></div>
+  <section class="card sum"><div class="sts">${stat(t('receivable'), c.bal)}${stat(t('profit'), c.profit, c.profit < 0 ? 'neg' : 'pos')}</div><div class="lns">${line(t('contract'), c.tot)}${line(t('collected'), c.paid)}</div>
   ${showShare() ? shareFold(shareOf(c), 'share-p') : ''}</section>` + budgetHealth(c) + `
-  <div class="qacts"><button class="primary cam" data-scan="${cur.project.id}">${camIco}${t('scanReceipt')}</button><button class="btn2" data-ctab="money">+ ${t('qaExpense')}</button><button class="btn2" data-ctab="pays">+ ${t('qaPay')}</button></div>
   <div class="cols"><div class="card"><h2>${t('byCat')}</h2>${catBars(c)}</div><div class="card"><h2>${t('recent')}</h2>${expSorted().slice(0, 6).map(e => `<div class="mat"><div><b>${esc(e.description)}</b><small>${fdate(e.spent_on)} · ${esc(e.vendor)} · ${esc(catName(e.budget_id))}</small></div><span class="n">${money(e.amount)}</span></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div></div>`;
 }
 const expSorted = () => cur.expenses.slice().sort((a, b) => String(b.spent_on).localeCompare(String(a.spent_on)));
@@ -330,12 +384,103 @@ function cMoney() {
   ${expSorted().map(e => `<div class="row r-exp2">${fld('expenses', e, 'spent_on', 'date', 'dt')}${fld('expenses', e, 'description', 'text', 'ds')}${sel('expenses', e, 'budget_id', budOpts(), 'cs')}${sel('expenses', { ...e, tax_cat: e.tax_cat || 'materials' }, 'tax_cat', taxOpts(), 'tc')}${fld('expenses', e, 'vendor', 'text', 'st')}${fld('expenses', e, 'amount', 'number', 'am')}${e.receipt ? `<button class="btn2 rc" data-rcv="${esc(e.receipt)}">${t('viewReceipt')}</button>` : `<button class="btn2 rc" data-rc="${e.id}">${t('addReceipt')}</button>`}${del('expenses', e.id)}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
 }
 const sorted = tb => cur[tb].slice().sort((a, b) => (a.sort || 0) - (b.sort || 0));
+const paySorted = () => cur.payments.slice().sort((a, b) => String(a.paid_on).localeCompare(String(b.paid_on)) || String(a.created_at).localeCompare(String(b.created_at)));
+const pshort = () => String(cur.project.id).replace(/-/g, '').slice(0, 4).toUpperCase();
+/* invoice for a scheduled payment, receipt for a payment received */
+async function billDoc(type, id) {
+  const c = S.calc(cur), snap = S.docs.snapshot(cur, settings, docLang || S.L);
+  if (type === 'invoice') {
+    const i = c.ms.findIndex(m => m.id === id), m = c.ms[i]; if (!m) return;
+    snap.inv = { type, no: `${pshort()}-${i + 1}`, label: m.label || t('invoiceBtn'), amount: +m.amount || 0, covered: m.covered || 0, date: S.today(), due: null, paidToDate: c.paid };
+  } else {
+    const ps = paySorted(), i = ps.findIndex(x => x.id === id), x = ps[i]; if (!x) return;
+    const upTo = ps.slice(0, i + 1).reduce((a, y) => a + (+y.amount || 0), 0);
+    snap.inv = { type, no: `R-${pshort()}-${i + 1}`, label: x.note || '', amount: +x.amount || 0, date: x.paid_on || S.today(), paidToDate: upTo };
+  }
+  await S.docs.download('invoice', snap); S.toast(t('docMade'));
+}
+// ---- Payments: colored schedule, full or partial payments, where the money goes, saved receipt ----
+let msEdit = false, stepEdit = false;
+const PAYM = ['Zelle', 'Efectivo', 'Cheque', 'Transferencia', 'Tarjeta', 'Otro'];
+const PAYM_EN = { Efectivo: 'Cash', Cheque: 'Check', Transferencia: 'Bank transfer', Tarjeta: 'Card', Otro: 'Other' };
+const payM = m => S.L === 'en' ? (PAYM_EN[m] || m) : m;
+function estMix() { // parte de material segun el estimado (0 a 1)
+  const it = cur.items || []; let lab = 0, mat = 0;
+  it.forEach(i => { const v = (+i.qty || 0) * (+i.price || 0); if (i.kind === 'lab') lab += v; else mat += v; });
+  return lab + mat > 0 ? mat / (lab + mat) : 0.5;
+}
 function cPays() {
-  const c = S.calc(cur);
-  return `<div class="kpis">${kpi(t('contract'), c.tot)}${kpi(t('collected'), c.paid, 'pos')}${kpi(t('receivable'), c.bal)}</div>` + payForm() +
-  `<div class="card"><h2>${t('schedule')}</h2><p class="sub">${t('msHint')} ${t('scheduleTotal')}: <b>${money(c.msTotal)}</b> · ${t('contract')}: <b>${money(c.tot)}</b></p>
-  ${c.ms.map(m => `<div class="row r-ms">${fld('milestones', m, 'label', 'text', 'lb2')}${fld('milestones', m, 'amount', 'number', 'am')}<span class="pill ${m.st}">${t('ms_' + m.st)}</span>${del('milestones', m.id)}</div>`).join('')}<button class="add" data-add="milestones">${t('addMs')}</button></div>
-  <div class="card"><h2>${t('history')}</h2>${cur.payments.slice().sort((a, b) => String(a.paid_on).localeCompare(String(b.paid_on))).map(x => `<div class="row r-pay">${fld('payments', x, 'paid_on', 'date', 'dt')}${fld('payments', x, 'note', 'text', 'nt')}${fld('payments', x, 'amount', 'number', 'am')}${del('payments', x.id)}</div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
+  const c = S.calc(cur), pays = paySorted(), pct = c.tot > 0 ? Math.min(100, Math.round(c.paid / c.tot * 100)) : 0;
+  const matIn = pays.reduce((a, x) => a + (+x.material_amount || 0), 0), labIn = pays.reduce((a, x) => a + (+x.labor_amount || 0), 0), noSplit = Math.max(0, c.paid - matIn - labIn);
+  const ico = { paid: '<path d="m6 12 4 4 8-9"/>', partial: '<path d="M12 4a8 8 0 1 0 8 8h-8z"/>', next: '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8"/>', later: '<circle cx="12" cy="12" r="8"/>' };
+  const card = (m, i) => `<div class="mscard st-${m.st}"><div class="msc-top"><span class="msc-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${ico[m.st]}</svg></span><div class="msc-t"><b>${esc(m.label || t('stageN').replace('{n}', i + 1))}</b><span class="msc-pill">${t('ms_' + m.st)}</span></div><span class="msc-amt">${m0(m.amount)}</span></div>
+    ${m.st === 'partial' ? `<div class="msc-bar" role="img" aria-label="${Math.round(m.covered / m.amount * 100)}%"><i style="width:${Math.round(m.covered / m.amount * 100)}%"></i></div><p class="msc-line">${t('paidOf').replace('{a}', m0(m.covered)).replace('{b}', m0(m.amount))} · <b>${t('stillDue').replace('{a}', m0(m.left))}</b></p>` : ''}
+    ${m.st === 'paid' ? `<p class="msc-line">${t('paidFull')}</p>` : ''}
+    ${m.pays.length ? `<p class="msc-pays">${m.pays.map(x => `${fdate(x.paid_on)} · ${m0(x.amount)}${x.method ? ' · ' + esc(payM(x.method)) : ''}`).join('<br>')}</p>` : ''}
+    ${m.st !== 'paid' ? `<div class="msc-acts"><button class="${m.st === 'next' || m.st === 'partial' ? 'primary' : 'btn2'}" data-paysheet="${m.id}">${t('logPayBtn')}</button><button class="btn2" data-inv="${m.id}">${t('invoiceBtn')}</button></div>` : ''}</div>`;
+  return `<section class="paysum"><div class="ps-row"><div><small>${t('collected')}</small><b class="ps-in">${m0(c.paid)}</b></div><div class="ps-r"><small>${t('receivable')}</small><b class="ps-due">${m0(c.bal)}</b></div></div>
+    <div class="ps-bar" role="img" aria-label="${pct}% ${t('collected')}"><i style="width:${pct}%"></i></div><p class="ps-of">${pct}% ${t('of')} ${m0(c.tot)}</p>
+    ${c.paid ? `<div class="ps-split"><span class="sw-mat"></span>${t('mat')} <b>${m0(matIn)}</b><span class="sw-lab"></span>${t('lab')} <b>${m0(labIn)}</b>${noSplit > 0.5 ? `<span class="sw-no"></span>${t('noSplit')} <b>${m0(noSplit)}</b>` : ''}</div>` : ''}</section>
+  <div class="card"><div class="cardhead"><h2>${t('schedule')}</h2><button class="btn2 sm" data-msedit aria-pressed="${msEdit}">${msEdit ? t('doneEdit') : t('edit')}</button></div>
+    ${msEdit ? `<p class="sub">${t('msHint')} ${t('scheduleTotal')}: <b>${money(c.msTotal)}</b> · ${t('contract')}: <b>${money(c.tot)}</b></p>${c.ms.map(m => `<div class="row r-ms wi">${fld('milestones', m, 'label', 'text', 'lb2')}${fld('milestones', m, 'amount', 'number', 'am')}<span></span><span></span>${del('milestones', m.id)}</div>`).join('')}<button class="add" data-add="milestones">${t('addMs')}</button>`
+      : c.ms.length ? `<div class="mslist">${c.ms.map(card).join('')}</div>` : `<p class="sub">${t('noMs')}</p><button class="add" data-msedit>${t('addMs')}</button>`}
+    ${!msEdit ? `<button class="btn2 wide" data-paysheet="">${t('logOtherPay')}</button>` : ''}</div>
+  <div class="card"><h2>${t('history')}</h2>${pays.slice().reverse().map(x => `<div class="payrow2"><div class="pr-main"><b>${m0(x.amount)}</b><small>${fdate(x.paid_on)}${x.method ? ' · ' + esc(payM(x.method)) : ''}${x.milestone_id ? ' · ' + esc((c.ms.find(m => m.id === x.milestone_id) || {}).label || '') : ''}</small>${(+x.material_amount || +x.labor_amount) ? `<small class="pr-split"><span class="sw-mat"></span>${m0(x.material_amount)} <span class="sw-lab"></span>${m0(x.labor_amount)}</small>` : ''}${x.note ? `<small>${esc(x.note)}</small>` : ''}</div>
+    <div class="pr-acts">${x.receipt_file ? `<button class="btn2 sm" data-rcptfile="${esc(x.receipt_file)}">${t('receiptBtn')}</button>` : `<button class="btn2 sm" data-rcpt="${x.id}">${t('receiptBtn')}</button>`}${del('payments', x.id)}</div></div>`).join('') || `<p class="sub">${t('none')}</p>`}</div>`;
+}
+function paySheet(msId) {
+  const c = S.calc(cur), m = c.ms.find(x => x.id === msId) || null, due = m ? m.left : Math.max(0, c.bal), mix = estMix();
+  const el = document.createElement('div'); el.className = 'insheet psheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-labelledby', 'ps-h');
+  const chip = (name, v, lab, on) => `<label class="chipr"><input type="radio" name="${name}" value="${esc(v)}"${on ? ' checked' : ''}><span>${lab}</span></label>`;
+  el.innerHTML = `<form class="in-box" id="psf"><h2 id="ps-h">${t('logPayBtn')}</h2><p>${m ? esc(m.label) + ' · ' : ''}${t('stillDue').replace('{a}', m0(due))}</p>
+    <label class="ps-amtl">${t('amt')}<span class="ps-amtw"><span aria-hidden="true">$</span><input id="ps-amt" type="number" inputmode="decimal" step="any" min="0" value="${due > 0 ? Math.round(due * 100) / 100 : ''}"></span></label>
+    ${due > 0 ? `<div class="chips"><button type="button" class="chipb" data-psamt="${due}">${t('payAll')} ${m0(due)}</button><button type="button" class="chipb" data-psamt="${Math.round(due / 2 * 100) / 100}">${t('half')} ${m0(due / 2)}</button></div>` : ''}
+    <p class="ps-st" id="ps-st" aria-live="polite"></p>
+    <fieldset><legend>${t('payMethod')}</legend><div class="chips">${PAYM.map((x, i) => chip('ps-m', x, payM(x), i === 0)).join('')}</div></fieldset>
+    <fieldset><legend>${t('whereGoes')}</legend><div class="chips">${chip('ps-sp', 'est', t('spEst').replace('{p}', Math.round(mix * 100)), 1)}${chip('ps-sp', 'mat', t('spMat'))}${chip('ps-sp', 'lab', t('spLab'))}${chip('ps-sp', 'custom', t('spCustom'))}</div>
+      <div class="ps-cust" id="ps-cust" hidden><label>${t('mat')}<input id="ps-mat" type="number" inputmode="decimal" step="any" min="0"></label><label>${t('lab')}<input id="ps-lab" type="number" inputmode="decimal" step="any" min="0"></label></div>
+      <p class="ps-splitp" id="ps-splitp"></p></fieldset>
+    <div class="grid2"><label>${t('date')}<input id="ps-date" type="date" value="${S.today()}"></label><label>${t('note')}<input id="ps-note" type="text" placeholder="${t('optional')}"></label></div>
+    <div class="in-acts"><button class="primary" type="submit">${t('savePay')}</button><button class="btn2" type="button" data-psclose>${t('cancel')}</button></div></form>`;
+  document.body.appendChild(el);
+  const $e = q => el.querySelector(q), amt = () => Math.max(0, +$e('#ps-amt').value || 0);
+  const split = () => { const v = (el.querySelector('[name=ps-sp]:checked') || {}).value, a = amt();
+    if (v === 'mat') return [a, 0]; if (v === 'lab') return [0, a];
+    if (v === 'custom') { const mt = Math.min(a, Math.max(0, +$e('#ps-mat').value || 0)); return [mt, Math.round((a - mt) * 100) / 100]; }
+    const mt = Math.round(a * mix * 100) / 100; return [mt, Math.round((a - mt) * 100) / 100]; };
+  const upd = () => { const a = amt(), [mt, lb] = split();
+    $e('#ps-st').className = 'ps-st ' + (a <= 0 ? '' : a >= due - 0.005 ? 'ok' : 'part');
+    $e('#ps-st').textContent = a <= 0 ? '' : m ? (a >= due - 0.005 ? t('willBeFull') : t('willBePart').replace('{a}', m0(due - a))) : '';
+    $e('#ps-cust').hidden = (el.querySelector('[name=ps-sp]:checked') || {}).value !== 'custom';
+    if (!$e('#ps-cust').hidden && document.activeElement !== $e('#ps-lab')) $e('#ps-lab').value = lb || '';
+    $e('#ps-splitp').innerHTML = a > 0 ? `<span class="sw-mat"></span>${t('mat')} <b>${m0(mt)}</b> <span class="sw-lab"></span>${t('lab')} <b>${m0(lb)}</b>` : ''; };
+  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 180); };
+  el.addEventListener('input', e => { if (e.target.id === 'ps-lab') { const a = amt(); $e('#ps-mat').value = Math.max(0, Math.round((a - (+e.target.value || 0)) * 100) / 100); } upd(); });
+  el.addEventListener('change', upd);
+  el.addEventListener('click', e => { if (e.target === el || e.target.closest('[data-psclose]')) return close(); const b = e.target.closest('[data-psamt]'); if (b) { $e('#ps-amt').value = b.dataset.psamt; upd(); } });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  $e('#psf').addEventListener('submit', async e => {
+    e.preventDefault(); const a = amt(); if (!a) return $e('#ps-amt').focus();
+    const btn = $e('#psf .primary'); if (btn.disabled) return; btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = t('savingPay');
+    const [mt, lb] = split();
+    try {
+      const row = await API.insert('payments', { project_id: cur.project.id, milestone_id: m ? m.id : null, amount: a, paid_on: $e('#ps-date').value || S.today(), method: (el.querySelector('[name=ps-m]:checked') || {}).value || '', material_amount: mt, labor_amount: lb, note: $e('#ps-note').value.trim() });
+      cur.payments.push(row); close(); render(); afterSheet('pay', row);
+      try { // recibo guardado (completo o parcial)
+        const file = await receiptFile(row);
+        if (file) { const up = await API.update('payments', row.id, { receipt_file: file }); Object.assign(row, up); render(); }
+        S.toast(t('payOkRcpt'));
+      } catch (er) { console.error(er); S.toast(t('payOk')); }
+    } catch (er) { console.error(er); btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = t('savePay'); S.toast(t('saveErr')); }
+  });
+  upd(); setTimeout(() => $e('#ps-amt').focus(), 60);
+}
+async function receiptFile(x) {
+  const c = S.calc(cur), snap = S.docs.snapshot(cur, settings, docLang || S.L), ps = paySorted(), i = ps.findIndex(y => y.id === x.id);
+  const upTo = ps.slice(0, i + 1).reduce((a, y) => a + (+y.amount || 0), 0), m = c.ms.find(z => z.id === x.milestone_id);
+  snap.inv = { type: 'receipt', no: `R-${pshort()}-${i + 1}`, label: [m && m.label, x.note].filter(Boolean).join(' · '), amount: +x.amount || 0, date: x.paid_on || S.today(), paidToDate: upTo, method: x.method || '', stage: m ? { label: m.label, amount: +m.amount || 0, left: m.left } : null };
+  const { blob } = await S.docs.blob('invoice', snap);
+  return API.upload('docs', `${cur.project.id}/recibo-${snap.inv.no}-${Date.now().toString(36)}.pdf`, new Blob([blob], { type: 'application/pdf' }));
 }
 function cChanges() {
   const sts = ['draft', 'pending', 'approved', 'declined'].map(s => [s, t('co_' + s)]);
@@ -351,8 +496,9 @@ function cProgress() {
   return `<div class="card"><h2>${t('updates')}</h2><label>${t('newUpd')}<textarea id="nu" rows="3"></textarea></label>
   <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px"><label class="btn2 drop" style="margin:0;color:var(--ink)">${t('addPhotos')}<input id="nuf" type="file" accept="image/*" multiple></label><span id="nuc" class="sub" style="margin:0">${pending.length ? pending.length + ' ' + t('photosSel') : ''}</span><button class="primary" data-post>${t('postUpd')}</button></div>
   ${cur.updates.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at))).map(u => `<div class="upd" style="margin-top:16px"><small>${fdate(u.created_at)}</small><div class="row" style="grid-template-columns:minmax(0,1fr) 44px;border:0;padding:4px 0">${fld('updates', u, 'body')}${del('updates', u.id)}</div>${S.photos(u.photos)}</div>`).join('')}</div>
-  <div class="card"><h2>${t('steps')}</h2><p class="sub">${c.sd} / ${cur.steps.length} · ${c.pct}%</p><div class="bar"><i style="width:${c.pct}%"></i></div>
-  ${sorted('steps').map(s => `<div class="row r-step">${chk('steps', s, 'done', t('f_done') + ': ' + (s.title || ''))}${fld('steps', s, 'title', 'text', 'tt')}${fld('steps', s, 'due_date', 'date', 'd')}${del('steps', s.id)}</div>`).join('')}<button class="add" data-add="steps">${t('addStep')}</button></div>`;
+  <div class="card"><div class="cardhead"><h2>${t('steps')}</h2><button class="btn2 sm" data-stepedit aria-pressed="${stepEdit}">${stepEdit ? t('doneEdit') : t('edit')}</button></div><p class="sub">${c.sd} / ${cur.steps.length} · ${c.pct}%</p><div class="bar"><i style="width:${c.pct}%"></i></div>
+  ${stepEdit ? sorted('steps').map(s => `<div class="row r-step">${chk('steps', s, 'done', t('f_done') + ': ' + (s.title || ''))}${fld('steps', s, 'title', 'text', 'tt')}${fld('steps', s, 'due_date', 'date', 'd')}${del('steps', s.id)}</div>`).join('') + `<button class="add" data-add="steps">${t('addStep')}</button>`
+    : `<ul class="checklist">${(() => { const ss = sorted('steps'), nx = ss.find(s => !s.done); return ss.map(s => `<li><button class="ckrow${s.done ? ' done' : ''}${nx && nx.id === s.id ? ' cur' : ''}" data-stepdone="${s.id}" data-id="${s.id}" aria-pressed="${!!s.done}"><span class="ckbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6 12 4 4 8-9"/></svg></span><span class="ck-t"><b>${esc(s.title || '·')}</b>${s.due_date ? `<small class="${!s.done && s.due_date < S.today() ? 'late' : ''}">${fdate(s.due_date)}</small>` : ''}</span>${nx && nx.id === s.id ? `<span class="ck-now">${t('ckNow')}</span>` : ''}</button></li>`).join(''); })()}</ul>${cur.steps.length ? '' : `<button class="add" data-stepedit>${t('addStep')}</button>`}`}</div>`;
 }
 function cMats() {
   const c = S.calc(cur);
@@ -606,7 +752,15 @@ app.addEventListener('submit', async e => {
 });
 
 app.addEventListener('click', async e => {
+  if (window.AppQuick && AppQuick.click(e)) return;
   const b = e.target.closest('button'); if (!b || (b.type === 'submit' && b.form) || b.dataset.busy) return; const d = b.dataset;
+  if (d.td) { const x = TODAY[+d.td]; if (x) runTodo(x, x.b); return; }
+  if (d.nx) { const x = S.todo(cur, 'owner')[+d.nx]; if (x) runTodo(x, null); return; }
+  if (d.stepdone) { const st = cur.steps.find(s => s.id === d.stepdone); if (st) stepDone(st.id, !st.done); return; }
+  if ('stepedit' in d) { stepEdit = !stepEdit; render(); return; }
+  if ('goexp' in d) { ctab = 'money'; render(); window.scrollTo(0, 0); setTimeout(() => { const f = $('#xe-desc'); if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); } }, 80); return; }
+  if ('paysheet' in d) { paySheet(d.paysheet || null); return; }
+  if ('msedit' in d) { msEdit = !msEdit; render(); return; }
   const guard = !(d.lang || d.ctab || d.photo || d.rc || d.af || 'home' in d || 'print' in d || 'first' in d || 'tologin' in d || 'google' in d || 'hidecreds' in d);
   if (guard) { b.dataset.busy = '1'; b.disabled = true; }
   try {
@@ -675,6 +829,9 @@ app.addEventListener('click', async e => {
     else if (d.rc) { const f = $('#rcfile'); f.dataset.id = d.rc; f.value = ''; f.click(); }
     else if (d.rcv) { const w = window.open('', '_blank'); const u = await API.receiptUrl(d.rcv); if (w) w.location = u; else location.href = u; }
     else if ('print' in d) S.printEstimate(cur, settings);
+    else if (d.inv) await billDoc('invoice', d.inv);
+    else if (d.rcpt) await billDoc('receipt', d.rcpt);
+    else if (d.rcptfile) { const w = window.open('', '_blank'); const u = await API.signUrl('docs', d.rcptfile); if (w) { w.opener = null; if (u) w.location = u; else w.close(); } }
     else if (d.doc === 'estimate') { await S.docs.download('estimate', S.docs.snapshot(cur, settings, docLang || S.L)); }
     else if (d.mkdoc) {
       const lang = docLang || S.L;
@@ -1462,6 +1619,14 @@ $('#rcfile').addEventListener('change', async e => {
   } catch (x) { fail(x); }
 }, true);
 
+/* ---------- quick actions and voice (quick.js) ---------- */
+if (window.AppQuick) {
+  AppQuick.ctx = () => B;
+  AppQuick.go = dest => {
+    if (dest.nav) { const hv = { leads: 'leads', biz: 'taxes', settings: 'settings', home: 'projects' }[dest.nav] || 'projects'; view = 'home'; cur = null; creating = false; hview = hv; recv = false; if (hv === 'taxes' && !taxRows) loadTax(); try { history.replaceState(null, '', location.pathname + location.search); } catch (_) {} render(); return scrollTo(0, 0); }
+    ctab = dest.tab || 'dash'; openProject(dest.project); AppQuick.focus(dest.sel);
+  };
+}
 /* ---------- start ---------- */
 (async function boot() {
   if (!API.ready) { view = 'setup'; return render(); }

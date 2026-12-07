@@ -7,7 +7,7 @@ es: {
  done:'completado',start:'Inicio',end:'Entrega estimada',st_estimate_sent:'Estimado enviado',st_estimate_accepted:'Estimado aceptado',st_progress:'En progreso',st_done:'Terminado',st_planning:'Estimado enviado',st_paused:'En progreso',
  total:'Total del proyecto',labor:'Mano de obra',subtotal:'Subtotal',taxMat:'Impuesto sobre materiales',desc:'Concepto',qty:'Cant.',price:'Precio',amount:'Importe',
  paidSoFar:'Has pagado',remaining:'Falta por pagar',paidPct:'del total pagado',history:'Historial de pagos',date:'Fecha',note:'Nota',amt:'Monto',
- schedule:'Calendario de pagos',ms_paid:'Pagado',ms_next:'Siguiente pago',ms_later:'Pendiente',coveredOf:'cubierto de',
+ schedule:'Calendario de pagos',ms_paid:'Pagado',ms_next:'Siguiente pago',ms_later:'Pendiente',ms_partial:'Pago parcial',coveredOf:'cubierto de',
  estSub:'Detalle del trabajo cotizado.',paySub:'Lo que has pagado y lo que falta por pagar.',matSub:'Todo lo necesario para tu proyecto y lo que ya compramos.',
  all:'Todos',pending:'Por comprar',purchased:'Comprado',stepsSub:'Lo que ya hicimos y lo que sigue.',taken:'Pasos realizados',next:'Pasos pendientes',
  updSub:'Notas y fotos del equipo sobre tu proyecto.',contact:'¿Preguntas? Contáctanos',none:'Nada por aquí todavía.',
@@ -45,7 +45,7 @@ en: {
  done:'complete',start:'Start',end:'Estimated completion',st_estimate_sent:'Estimate sent',st_estimate_accepted:'Estimate accepted',st_progress:'In progress',st_done:'Completed',st_planning:'Estimate sent',st_paused:'In progress',
  total:'Project total',labor:'Labor',subtotal:'Subtotal',taxMat:'Tax on materials',desc:'Description',qty:'Qty',price:'Price',amount:'Amount',
  paidSoFar:'You have paid',remaining:'Still due',paidPct:'of the total paid',history:'Payment history',date:'Date',note:'Note',amt:'Amount',
- schedule:'Payment schedule',ms_paid:'Paid',ms_next:'Next payment',ms_later:'Upcoming',coveredOf:'covered of',
+ schedule:'Payment schedule',ms_paid:'Paid',ms_next:'Next payment',ms_later:'Upcoming',ms_partial:'Partly paid',coveredOf:'covered of',
  estSub:'Quoted work, line by line.',paySub:'What you have paid and what is still due.',matSub:'Everything your project needs and what we already bought.',
  all:'All',pending:'To buy',purchased:'Purchased',stepsSub:'What we have done and what comes next.',taken:'Steps completed',next:'Steps remaining',
  updSub:'Notes and photos from the crew about your project.',contact:'Questions? Contact us',none:'Nothing here yet.',
@@ -142,8 +142,10 @@ S.calc = function (b) {
   let cum = 0, nextSet = false;
   r.ms = (b.milestones || []).slice().sort((a, b) => (a.sort || 0) - (b.sort || 0)).map(m => {
     const before = cum; cum += +m.amount || 0;
-    let st = 'later'; if (paid >= cum - 0.005) st = 'paid'; else if (!nextSet) { st = 'next'; nextSet = true; }
-    return { ...m, st, covered: Math.max(0, Math.min(+m.amount || 0, paid - before)) };
+    // what was paid is applied in order: each stage is paid, partly paid, next or upcoming
+    const covered = Math.max(0, Math.min(+m.amount || 0, paid - before)), left = Math.max(0, (+m.amount || 0) - covered);
+    let st = 'later'; if (paid >= cum - 0.005) st = 'paid'; else if (!nextSet) { st = covered > 0.004 ? 'partial' : 'next'; nextSet = true; }
+    return { ...m, st, covered, left, pays: (b.payments || []).filter(x => x.milestone_id === m.id) };
   });
   r.msTotal = cum;
   return r;
@@ -288,5 +290,40 @@ APP.addText({ pT: 'Documentos del proyecto', pSubA: 'Lo que ya está completo y 
         : x.state === 'wait' ? (x.key === 'pCos' ? t('pCosWait').replace('{n}', x.pend) : t(o.client ? 'pWaitC' : 'pWaitA')) : t(x.when);
       const act = x.doc && o.act ? o.act(x) : '';
       return `<li class="dp-${x.state}"><span class="dp-dot" aria-hidden="true"><svg viewBox="0 0 24 24">${ic[x.state]}</svg></span><div><b>${t(x.key)}</b><small>${note}</small>${act}</div></li>`; }).join('')}</ol></div>`;
+  };
+})();
+
+/* ---- "Lo que sigue": que falta en un proyecto, para el dueno o para el cliente ----
+   Devuelve una lista ordenada por importancia: { k, txt, sub, btn, go: {tab, sel, act} }.
+   La usan la tarjeta del Resumen, los Pendientes de hoy del inicio y el portal del cliente. */
+APP.addText({ nxSign: 'Falta que {c} firme', nxSignSub: 'El contrato está enviado, falta su firma.', nxSignBtn: 'Ver estado', nxMsg: '{c} te escribió', nxMsgSub: '{n} sin leer', nxMsgBtn: 'Responder', nxCo: 'Cambio esperando aprobación', nxCoSub: '{t} · {a}', nxCoBtn: 'Ver cambio', nxPay: 'Toca cobrar {a}', nxPayBtn: 'Registrar pago', nxStep: 'Paso actual: {s}', nxStepLate: 'Atrasado: {s}', nxStepSub: '{d} de {n} pasos hechos', nxStepBtn: 'Marcar terminado', nxEst: 'Arma el estimado', nxEstSub: 'Todavía no tiene conceptos ni precio.', nxEstBtn: 'Ir al estimado', nxDone: 'Todo al día', nxDoneSub: 'No hay nada pendiente en este proyecto.', ncSign: 'Firma tu contrato', ncSignSub: 'Revisa tu contrato en Documentos y fírmalo.', ncSignBtn: 'Ver contrato', ncCo: 'Revisa un cambio', ncCoSub: '{t} · {a}', ncCoBtn: 'Revisar y aprobar', ncPay: 'Paga la siguiente etapa', ncPaySub: '{l} · {a}', ncPayBtn: 'Pagar ahora', ncPayInfo: 'Próximo pago: {a}', ncPayInfoSub: '{l}', ncDone: 'Todo al día', ncDoneSub: 'Tu obra va al {p}%. Te avisamos cuando haya algo que necesitemos de ti.', ncT: 'Lo que necesitamos de ti', nxT: 'Lo que sigue' }, { nxSign: '{c} still needs to sign', nxSignSub: 'The contract was sent, waiting for their signature.', nxSignBtn: 'See status', nxMsg: '{c} wrote to you', nxMsgSub: '{n} unread', nxMsgBtn: 'Reply', nxCo: 'Change waiting for approval', nxCoSub: '{t} · {a}', nxCoBtn: 'See change', nxPay: 'Time to collect {a}', nxPayBtn: 'Log payment', nxStep: 'Current step: {s}', nxStepLate: 'Late: {s}', nxStepSub: '{d} of {n} steps done', nxStepBtn: 'Mark done', nxEst: 'Build the estimate', nxEstSub: 'It has no items or price yet.', nxEstBtn: 'Go to estimate', nxDone: 'All caught up', nxDoneSub: 'Nothing pending on this project.', ncSign: 'Sign your contract', ncSignSub: 'Review your contract in Documents and sign it.', ncSignBtn: 'See contract', ncCo: 'Review a change', ncCoSub: '{t} · {a}', ncCoBtn: 'Review and approve', ncPay: 'Pay the next stage', ncPaySub: '{l} · {a}', ncPayBtn: 'Pay now', ncPayInfo: 'Next payment: {a}', ncPayInfoSub: '{l}', ncDone: 'All caught up', ncDoneSub: 'Your project is {p}% done. We will let you know when we need something from you.', ncT: 'What we need from you', nxT: 'What\'s next' });
+(function () {
+  const S = APP, t = k => S.t(k), f = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k] != null ? o[k] : '');
+  const usd = n => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(+n || 0);
+  const first = n => String(n || '').replace(/\s*\(.*\)\s*$/, '').split(' ')[0] || '';
+  S.todo = function (b, who, opt) {
+    opt = opt || {}; const p = b.project, c = S.calc(b), out = [], st = p.status, today = S.today();
+    const docsWaiting = (b.documents || []).filter(d => d.status === 'sent' && d.kind === 'contract');
+    const coPend = (b.change_orders || []).filter(x => x.status === 'pending');
+    const msn = c.ms.find(m => m.st === 'next' || m.st === 'partial');
+    const active = st === 'estimate_accepted' || st === 'progress' || st === 'done';
+    if (who === 'client') {
+      if (docsWaiting.length) out.push({ k: 'sign', txt: t('ncSign'), sub: t('ncSignSub'), btn: t('ncSignBtn'), go: { tab: 'docs' } });
+      coPend.forEach(x => out.push({ k: 'co', txt: t('ncCo'), sub: f(t('ncCoSub'), { t: x.title || '', a: usd(x.amount) }), btn: t('ncCoBtn'), go: { tab: 'changes' } }));
+      if (msn && active) out.push(opt.payOn ? { k: 'pay', txt: t('ncPay'), sub: f(t('ncPaySub'), { l: msn.label || '', a: usd(msn.left) }), btn: t('ncPayBtn'), go: { tab: 'pays', act: 'pay', id: msn.id } } : { k: 'payinfo', info: 1, txt: f(t('ncPayInfo'), { a: usd(msn.left) }), sub: f(t('ncPayInfoSub'), { l: msn.label || '' }), btn: '', go: { tab: 'pays' } });
+      if (!out.filter(x => !x.info).length) out.unshift({ k: 'done', ok: 1, txt: t('ncDone'), sub: f(t('ncDoneSub'), { p: c.pct }) });
+      return out;
+    }
+    const cl = first(p.client_name) || '·';
+    const un = (b.comments || []).filter(x => x.author === 'client' && !x.seen).length;
+    if (un) out.push({ k: 'msg', txt: f(t('nxMsg'), { c: cl }), sub: f(t('nxMsgSub'), { n: un }), btn: t('nxMsgBtn'), go: { tab: 'messages', sel: 'textarea' } });
+    if (docsWaiting.length) out.push({ k: 'sign', txt: f(t('nxSign'), { c: cl }), sub: t('nxSignSub'), btn: t('nxSignBtn'), go: { tab: 'docs' } });
+    coPend.forEach(x => out.push({ k: 'co', txt: t('nxCo'), sub: f(t('nxCoSub'), { t: x.title || '', a: usd(x.amount) }), btn: t('nxCoBtn'), go: { tab: 'changes' } }));
+    if (!(b.items || []).length) out.push({ k: 'est', txt: t('nxEst'), sub: t('nxEstSub'), btn: t('nxEstBtn'), go: { tab: 'estimate' } });
+    if (msn && active) out.push({ k: 'pay', txt: f(t('nxPay'), { a: usd(msn.left) }), sub: msn.label || '', btn: t('nxPayBtn'), go: { tab: 'pays', act: 'pay', id: msn.id } });
+    const steps = (b.steps || []).slice().sort((x, y) => (x.sort || 0) - (y.sort || 0)), cs = steps.find(s => !s.done);
+    if (cs && (st === 'progress' || st === 'estimate_accepted')) { const late = cs.due_date && cs.due_date < today; out.push({ k: 'step', late, txt: f(t(late ? 'nxStepLate' : 'nxStep'), { s: cs.title || '' }), sub: f(t('nxStepSub'), { d: steps.filter(s => s.done).length, n: steps.length }), btn: t('nxStepBtn'), go: { tab: 'progress', act: 'step', id: cs.id } }); }
+    if (!out.length) out.push({ k: 'done', ok: 1, txt: t('nxDone'), sub: t('nxDoneSub') });
+    return out;
   };
 })();

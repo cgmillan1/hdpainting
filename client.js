@@ -1,6 +1,7 @@
 {
 const S = APP, t = S.t, esc = S.esc, money = S.money, fdate = S.fdate, $ = q => document.querySelector(q), app = $('#app');
 const tok = new URLSearchParams(location.search).get('p') || '';
+let NEED = [];
 let b = null, contact = {}, state = 'loading', tab = 'overview', mf = 'all', sending = false;
 let myName = ''; try { myName = localStorage.getItem((BRAND.key + '-name')) || ''; } catch (_) {}
 S.setLang(S.L);
@@ -33,13 +34,19 @@ function page() {
 function overview(c) {
   const nx = b.steps.find(s => !s.done), u = b.updates[0], pend = b.change_orders.filter(x => x.status === 'pending');
   const inCard = visits >= 2 && S.installCardOk && S.installCardOk('client') ? `<div class="card incard"><img src="icons/apple-touch-icon.png" alt="" width="44" height="44"><div><b>${t('inCardT')}</b><button class="linkbtn" data-inshow>${t('inHow')} ›</button></div><button class="x" data-inhide aria-label="${t('close')}">×</button></div>` : '';
-  return `${inCard}${pend.length ? `<div class="card" style="border-color:var(--cu)"><h2>${t('co_pending')}</h2><p class="sub">${pend.map(x => esc(x.title) + ' · ' + money(x.amount)).join('<br>')}</p><button class="primary glow" data-tab="changes">${t('changes')}</button></div>` : ''}
+  // What we need from the client: sign, approve a change, next payment; or "All caught up"
+  NEED = S.todo(b, 'client', { payOn: false });
+  const ICN = { sign: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', co: '<path d="M12 5v14M5 12h14"/>', pay: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', payinfo: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>', done: '<path d="m6 12 4 4 8-9"/>' };
+  const acts = NEED.filter(x => !x.ok), okx = NEED.find(x => x.ok);
+  const needCard = `<section class="card need${okx && !acts.some(x => !x.info) ? ' ok' : ''}">${okx ? `<div class="nd-ok"><span class="nx-ico k-done" aria-hidden="true"><svg viewBox="0 0 24 24">${ICN.done}</svg></span><div><b>${esc(okx.txt)}</b><small>${esc(okx.sub)}</small></div></div>` : `<h2>${t('ncT')}</h2>`}
+    ${acts.map(x => `<div class="nd-row${x.info ? ' info' : ''}"><span class="nx-ico k-${x.k === 'payinfo' ? 'pay' : x.k}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICN[x.k]}</svg></span><div class="nd-t"><b>${esc(x.txt)}</b><small>${esc(x.sub)}</small></div>${x.btn ? `<button class="${x.k === 'co' ? 'primary glow' : 'primary'}" data-ncgo="${NEED.indexOf(x)}">${esc(x.btn)}</button>` : ''}</div>`).join('')}</section>`;
+  return `${needCard}${inCard}
   ${b.project.details ? `<div class="card about"><h2>${t('aboutProject')}</h2>${b.project.details.length > 220 ? `<details class="more"><summary><p class="clamp">${esc(b.project.details)}</p><span class="moreBtn"><span class="m1">${t('seeMore')}</span><span class="m2">${t('seeLess')}</span></span></summary></details>` : `<p style="white-space:pre-wrap;margin:6px 0 0">${esc(b.project.details)}</p>`}</div>` : ''}
   <div class="kpis"><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('materials')}</small><b>${c.mb} / ${b.materials.length}</b></div></div>
   <div class="cols"><div class="card"><h2>${t('next')}</h2>${nx ? `<p class="sub">${esc(nx.title)}${nx.due_date ? ' · ' + fdate(nx.due_date) : ''}</p>` : `<p class="sub">${t('st_done')}</p>`}<div class="bar"><i style="width:${c.pct}%"></i></div><small class="sub">${c.sd} / ${b.steps.length} ${t('steps').toLowerCase()}</small></div>
   <div class="card"><h2>${t('updates')}</h2>${u ? `<div class="upd"><small>${fdate(u.created_at)}</small><p>${esc(u.body)}</p></div>${S.photos((u.photos || []).slice(0, 4))}` : `<p class="sub">${t('none')}</p>`}</div></div>${contactCard()}`;
 }
-function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:${esc(k.phone)}">${esc(k.phone)}</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}<button class="btn2" data-tab="messages">${t('messages')}</button></div></div>`; }
+function contactCard() { const k = contact; return `<div class="card"><h2>${t('contact')}</h2><div class="contact">${k.name ? `<b>${esc(k.name)}</b>` : ''}${k.phone ? `<a href="tel:+1${esc(k.phone.replace(/\D/g, '').slice(-10))}">${t('call')} · ${esc(k.phone)}</a>` : ''}${k.whatsapp || k.phone ? `<a href="https://wa.me/1${esc((k.whatsapp || k.phone).replace(/\D/g, '').slice(-10))}" target="_blank" rel="noopener">WhatsApp</a>` : ''}${k.email ? `<a href="mailto:${esc(k.email)}">${esc(k.email)}</a>` : ''}<button class="btn2" data-tab="messages">${t('messages')}</button></div></div>`; }
 function estimate(c) {
   const grp = (k, lab, st) => { const rows = b.items.filter(i => (i.kind === 'lab') === (k === 'lab'));
     return `<h3 style="font-size:20px;margin:18px 0 6px">${lab}</h3><div class="scroll"><table class="stack"><thead><tr><th>${t('desc')}</th><th class="n">${t('qty')}</th><th class="n">${t('price')}</th><th class="n">${t('amount')}</th></tr></thead><tbody>${rows.map(i => `<tr><td>${esc(i.description)}</td><td class="n">${esc(i.qty)}</td><td class="n">${money(i.price)}</td><td class="n">${money(c.lt(i))}</td></tr>`).join('') || `<tr><td>${t('none')}</td></tr>`}</tbody></table></div>`; };
@@ -53,7 +60,7 @@ function pays(c) {
   return `<div class="card"><h2>${t('pays')}</h2><p class="sub">${t('paySub')}</p>
   <div class="kpis" style="margin:0"><div class="kpi pos"><small>${t('paidSoFar')}</small><b>${money(c.paid)}</b></div><div class="kpi"><small>${t('remaining')}</small><b>${money(c.bal)}</b></div><div class="kpi"><small>${t('total')}</small><b>${money(c.tot)}</b></div></div>
   <div class="bar" style="height:16px;margin-top:16px"><i style="width:${pc}%;background:var(--ok)"></i></div><p class="sub">${Math.round(pc)}% ${t('paidPct')}</p></div>
-  ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${c.ms.map(m => `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'next' && m.covered ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${m.st}" style="margin-top:4px">${t('ms_' + m.st)}</span></div><span class="n">${money(m.amount)}</span></div>`).join('')}</div>` : ''}
+  ${c.ms.length ? `<div class="card"><h2>${t('schedule')}</h2>${c.ms.map(m => `<div class="ms"><span class="dot ${m.st === 'paid' ? 'y' : ''}">✓</span><div><b>${esc(m.label)}</b><small>${m.st === 'partial' ? money(m.covered) + ' ' + t('coveredOf') + ' ' + money(m.amount) : ''}</small><span class="pill ${m.st}" style="margin-top:4px">${t('ms_' + m.st)}</span></div><span class="n">${money(m.amount)}</span></div>`).join('')}</div>` : ''}
   <div class="card"><h2>${t('history')}</h2>${b.payments.length ? `<table><thead><tr><th>${t('date')}</th><th>${t('note')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>${b.payments.map(x => `<tr><td style="white-space:nowrap">${fdate(x.paid_on)}</td><td>${esc(x.note)}</td><td class="n">${money(x.amount)}</td></tr>`).join('')}</tbody><tfoot><tr class="tot"><td colspan="2">${t('paidSoFar')}</td><td class="n">${money(c.paid)}</td></tr><tr><td colspan="2"><b>${t('remaining')}</b></td><td class="n"><b>${money(c.bal)}</b></td></tr></tfoot></table>` : `<p class="sub">${t('none')}</p>`}</div>`;
 }
 function changes() {
@@ -103,6 +110,7 @@ async function load() {
 app.addEventListener('click', async e => {
   const x = e.target.closest('button'); if (!x || (x.type === 'submit' && x.form)) return; const d = x.dataset;
   if (d.lang) { S.setLang(d.lang); render(); }
+  else if (d.ncgo) { const x = NEED[+d.ncgo]; if (x && x.go) { const k = Object.keys(CGROUPS).find(g => CGROUPS[g].includes(x.go.tab)); if (k) cgLast[k] = x.go.tab; S.vt(() => { tab = x.go.tab; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); } }
   else if (d.cg) { const k = cgLast[d.cg] || CGROUPS[d.cg][0]; S.vt(() => { tab = k; render(); }); $('.tabs')?.scrollIntoView({ block: 'start' }); }
   else if ('inshow' in d) S.installSheet('client', true);
   else if ('inhide' in d) { S.installCardHide('client'); render(); }

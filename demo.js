@@ -6,7 +6,7 @@
   const q = new URLSearchParams(location.search);
   if (!q.has('demo')) return;
   const asRole = ['admin', 'manager', 'contractor'].includes(q.get('demo')) ? q.get('demo') : 'admin';
-  const KEY = 'app-demo-db-v3', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
+  const KEY = 'app-demo-db-v4', MONEY = ['items', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'documents'];
   const CHILD = ['items', 'materials', 'steps', 'updates', 'payments', 'milestones', 'change_orders', 'budget', 'expenses', 'comments', 'documents', 'photos', 'checklists', 'checklist_items', 'tasks', 'daily_logs'];
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const day = n => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
@@ -18,7 +18,7 @@
     const p1 = 'demo-p1', p2 = 'demo-p2', p3 = 'demo-p3';   // fixed ids so walkthrough videos can open them
     const svc = (B.services && B.services[0] && B.services[0].id) || 'remodel';
     const db = {
-      settings: [{ owner: U.admin, company: B.name, contact_name: 'Ana Pérez', phone: '(801) 555-0134', email: 'hola@example.com', legal_name: B.name, license_no: '12345-5501', address: 'Lehi, UT', warranty: '1 año en mano de obra', extra_terms: '', share_pct: 0 }],
+      settings: [{ owner: U.admin, company: B.name, contact_name: 'Ana Pérez', phone: '(801) 555-0134', whatsapp: '(801) 555-0135', email: 'hola@example.com', legal_name: B.name, license_no: '12345-5501', address: 'Lehi, UT', warranty: '1 año en mano de obra', extra_terms: '', share_pct: 0 }],
       team: [
         { user_id: U.admin, name: 'Ana Pérez', email: 'ana@example.com', role: 'admin', active: true, created_at: now() },
         { user_id: U.manager, name: 'Mario López', email: 'mario@example.com', role: 'manager', active: true, created_at: now() },
@@ -41,10 +41,12 @@
     [['mat', 'Pintura exterior (galones)', 20, 58], ['lab', 'Lavado, preparación y pintura', 1, 3900]].forEach(([kind, description, qty, price], i) => add('items', { project_id: p2, kind, description, qty, price, sort: i }));
     [['Proteger pisos y muebles', true, day(-15)], ['Resanar y lijar', true, day(-8)], ['Primer en paredes reparadas', false, day(5)], ['Dos manos de pintura', false, day(15)], ['Retoques y limpieza final', false, day(27)]].forEach(([title, done, due_date], i) => add('steps', { project_id: p1, title, done, due_date, sort: i }));
     [['Pintura para paredes', 28, 'galones', true], ['Pintura para molduras', 6, 'galones', false], ['Cinta y plástico', 1, 'caja', true]].forEach(([name, qty, unit, purchased], i) => add('materials', { project_id: p1, name, qty, unit, purchased, purchased_on: purchased ? day(-10) : null, sort: i }));
-    add('payments', { project_id: p1, paid_on: day(-18), note: 'Anticipo', amount: 2000 });
     add('payments', { project_id: p3, paid_on: day(-20), note: 'Pago final', amount: 3200 });
     add('change_orders', { project_id: p1, title: 'Pintar el techo de la sala', details: 'Una mano de blanco mate en el techo de la sala.', kind: 'lab', amount: 450, status: 'pending' });
     [['Anticipo', 2000], ['Al terminar las paredes', 2500], ['Al terminar', 2269]].forEach(([label, amount], i) => add('milestones', { project_id: p1, label, amount, sort: i }));
+    { const ms = db.milestones.filter(m => m.project_id === p1);
+      add('payments', { project_id: p1, milestone_id: ms[0].id, paid_on: day(-18), note: 'Anticipo', amount: 2000, method: 'Zelle', material_amount: 900, labor_amount: 1100 });
+      add('payments', { project_id: p1, milestone_id: ms[1].id, paid_on: day(-3), note: '', amount: 1000, method: 'Cheque', material_amount: 0, labor_amount: 1000 }); }
     add('budget', { project_id: p1, category: 'Materiales', amount: 2000, sort: 0 });
     add('expenses', { project_id: p1, spent_on: day(-10), description: 'Pintura y primer', category: 'Materiales', vendor: 'Sherwin-Williams', amount: 1290, tax_cat: 'materials' });
     add('updates', { project_id: p1, body: 'Terminamos de resanar y lijar. Mañana empezamos con el primer.', photos: [] });
@@ -124,7 +126,7 @@
       const p = db.projects.find(x => x.client_token === tok) || db.projects[0]; if (!p) return null;
       const of = t => clone((db[t] || []).filter(r => r.project_id === p.id));
       const s = db.settings[0];
-      return { project: clone(p), contact: { company: s.company, name: s.contact_name, phone: s.phone, email: s.email, legal_name: s.legal_name, license_no: s.license_no, address: s.address },
+      return { project: clone(p), contact: { company: s.company, name: s.contact_name, phone: s.phone, whatsapp: s.whatsapp, email: s.email, legal_name: s.legal_name, license_no: s.license_no, address: s.address },
         items: of('items'), materials: of('materials'), steps: of('steps'), updates: of('updates'), payments: of('payments'), milestones: of('milestones'),
         change_orders: of('change_orders').filter(c => c.status !== 'draft'), comments: of('comments'), documents: of('documents').filter(d => ['sent', 'signed'].includes(d.status)) };
     },
