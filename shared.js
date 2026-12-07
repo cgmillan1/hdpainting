@@ -220,3 +220,73 @@ S.printEstimate = function (b, contact) {
   setTimeout(() => { try { print(); } catch (_) { done(); } }, 60);
 };
 })();
+
+/* ---- Home screen guide (same as Sonec): sheet with steps for iPhone and Android ---- */
+APP.addText({ inT: 'Ponla en tu pantalla de inicio', inS: 'Se abre como una app, sin buscar el link.', inSAdmin: 'Se abre como una app y en el iPhone es la única forma de recibir los avisos.', inSClient: 'Guarde su proyecto en su teléfono y ábralo como una app.', inIos1: 'Toca el botón Compartir', inIos1b: 'abajo en Safari (en Chrome está arriba a la derecha).', inIos2: 'Baja y toca "Agregar a pantalla de inicio".', inIos3: 'Toca "Agregar". Listo.', inAnd1: 'Toca el menú ⋮ arriba a la derecha.', inAnd2: 'Toca "Instalar app" o "Agregar a pantalla principal".', inAnd3: 'Confirma. Listo.', inInstall: 'Instalar', inLater: 'Ahora no', inDone: 'Ya lo hice', inHow: 'Cómo hacerlo', inCardT: 'Guarde su proyecto en su teléfono' },
+  { inT: 'Put it on your home screen', inS: 'It opens like an app, no need to find the link.', inSAdmin: 'It opens like an app, and on iPhone it is the only way to get notifications.', inSClient: 'Save your project on your phone and open it like an app.', inIos1: 'Tap the Share button', inIos1b: 'at the bottom in Safari (top right in Chrome).', inIos2: 'Scroll down and tap "Add to Home Screen".', inIos3: 'Tap "Add". Done.', inAnd1: 'Tap the ⋮ menu at the top right.', inAnd2: 'Tap "Install app" or "Add to Home screen".', inAnd3: 'Confirm. Done.', inInstall: 'Install', inLater: 'Not now', inDone: 'I did it', inHow: 'How to do it', inCardT: 'Save your project on your phone' });
+(function () {
+  const S = APP, t = k => S.t(k), ua = navigator.userAgent, K = (window.BRAND && BRAND.key) || 'app';
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const isAnd = /Android/.test(ua);
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const get = k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const SHARE = '<svg class="in-share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  S.canInstall = () => (isIOS || isAnd) && !standalone();
+  /* who: 'admin' or 'client'. force: open even if postponed (from a button). Not now waits 7 days, I did it hides it for good. */
+  S.installSheet = function (who, force) {
+    if (!S.canInstall() || document.querySelector('.insheet')) return false;
+    const key = K + '-inst-' + who, st = get(key);
+    if (!force && st && (st === 'never' || Date.now() - +st < 7 * 864e5)) return false;
+    const can = isAnd && window.PWAKit && PWAKit.canPrompt && PWAKit.canPrompt();
+    const steps = isIOS ? [`${t('inIos1')} ${SHARE} ${t('inIos1b')}`, t('inIos2'), t('inIos3')] : [t('inAnd1'), t('inAnd2'), t('inAnd3')];
+    const el = document.createElement('div'); el.className = 'insheet'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'in-t');
+    el.innerHTML = `<div class="in-box"><img src="icons/apple-touch-icon.png" alt="" width="56" height="56"><h2 id="in-t">${t('inT')}</h2><p>${t(who === 'admin' ? (isIOS ? 'inSAdmin' : 'inS') : 'inSClient')}</p>
+      ${can ? '' : `<ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>`}
+      <div class="in-acts">${can ? `<button class="primary" data-in="install">${t('inInstall')}</button>` : `<button class="primary" data-in="done">${t('inDone')}</button>`}<button class="btn2" data-in="later">${t('inLater')}</button></div></div>`;
+    const close = v => { if (v) set(key, v); el.classList.add('out'); setTimeout(() => el.remove(), 200); document.removeEventListener('keydown', onKey); };
+    const onKey = e => { if (e.key === 'Escape') close(String(Date.now())); };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-in]'); if (!b && e.target !== el) return;
+      e.stopPropagation();
+      const a = b ? b.dataset.in : 'later';
+      if (a === 'install') { const pb = document.querySelector('[data-pwa-install]') || Object.assign(document.createElement('button'), { hidden: true }); pb.setAttribute('data-pwa-install', ''); if (!pb.isConnected) document.body.appendChild(pb); pb.click(); return close('never'); }
+      close(a === 'done' ? 'never' : String(Date.now()));
+    });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(el); setTimeout(() => { const f = el.querySelector('.primary'); f && f.focus(); }, 50);
+    return true;
+  };
+  S.installCardOk = who => S.canInstall() && get(K + '-inst-' + who) !== 'never';
+  S.installCardHide = who => set(K + '-inst-' + who, 'never');
+})();
+
+/* ---- Document path (same as Sonec): what is done, what is waiting and what comes next ---- */
+APP.addText({ pT: 'Documentos del proyecto', pSubA: 'Lo que ya está completo y lo que falta.', pSubC: 'Lo que ya está completo y lo que sigue en su proyecto.', pEst: 'Estimado', pCon: 'Contrato firmado', pCos: 'Órdenes de cambio', pDone: 'Acta de terminación firmada', pPay: 'Pago final', pDoneOn: 'Completado el {d}', pDoneOk: 'Completado', pWaitA: 'Enviado, esperando la firma del cliente', pWaitC: 'Listo para su firma', pConLater: 'Cuando se acepte el estimado', pConNow: 'Siguiente paso', pDoneLater: 'Al terminar el trabajo', pPayLater: 'Con la entrega del trabajo', pCosDone: '{n} aprobadas', pCosWait: '{n} esperando respuesta', pDocs: 'Documentos', cgMoney: 'Dinero', cgWork: 'Trabajo', seeMore: 'Ver más', seeLess: 'Ver menos' },
+  { pT: 'Project documents', pSubA: 'What is complete and what is still needed.', pSubC: 'What is complete and what comes next in your project.', pEst: 'Estimate', pCon: 'Signed contract', pCos: 'Change orders', pDone: 'Signed completion certificate', pPay: 'Final payment', pDoneOn: 'Completed {d}', pDoneOk: 'Completed', pWaitA: 'Sent, waiting for the client to sign', pWaitC: 'Ready for your signature', pConLater: 'Once the estimate is accepted', pConNow: 'Next step', pDoneLater: 'When the work is finished', pPayLater: 'At delivery of the work', pCosDone: '{n} approved', pCosWait: '{n} waiting for an answer', pDocs: 'Documents', cgMoney: 'Money', cgWork: 'Work', seeMore: 'See more', seeLess: 'See less' });
+(function () {
+  const S = APP, t = k => S.t(k);
+  S.docPath = function (b) {
+    const docs = (b.documents || []).filter(x => x.status !== 'void'), c = S.calc(b);
+    const signed = x => x.status === 'signed' || !!x.file || !!x.signature;
+    const of = k => docs.filter(x => x.kind === k).sort((x, y) => String(y.created_at).localeCompare(String(x.created_at)));
+    const pick = k => of(k).find(signed) || of(k).find(x => x.status === 'sent') || null;
+    const st = ['estimate_sent', 'estimate_accepted', 'progress', 'done'].includes(b.project.status) ? b.project.status : 'progress';
+    const step = (key, x, laterTxt) => x ? (signed(x) ? { key, state: 'done', doc: x, when: x.signed_on || x.signed_at } : { key, state: 'wait', doc: x }) : { key, state: 'later', when: laterTxt };
+    const out = [{ key: 'pEst', state: 'done' }];
+    out.push(step('pCon', pick('contract'), st === 'estimate_sent' ? 'pConLater' : 'pConNow'));
+    const cos = (b.change_orders || []).filter(x => x.status !== 'draft');
+    if (cos.length) { const pend = cos.filter(x => x.status === 'pending').length; out.push({ key: 'pCos', state: pend ? 'wait' : 'done', n: cos.length, pend }); }
+    out.push(step('pDone', pick('completion'), 'pDoneLater'));
+    out.push({ key: 'pPay', state: c.tot > 0 && c.paid >= c.tot - 0.5 ? 'done' : 'later', when: 'pPayLater' });
+    return out;
+  };
+  S.docPathHtml = function (b, opts) {
+    const o = opts || {}, L = S.docPath(b), ic = { done: '<path d="M5 12.5l4.2 4.2L19 7"/>', wait: '<circle cx="12" cy="12" r="3.2"/>', later: '' };
+    const done = L.filter(x => x.state === 'done').length;
+    return `<div class="card dpath"><div class="dp-head"><h2>${t('pT')}</h2><span class="dp-count">${done} / ${L.length}</span></div><p class="sub">${t(o.client ? 'pSubC' : 'pSubA')}</p><ol>${L.map(x => {
+      const note = x.state === 'done' ? (x.key === 'pCos' ? t('pCosDone').replace('{n}', x.n) : x.when ? t('pDoneOn').replace('{d}', S.fdate(String(x.when).slice(0, 10))) : t('pDoneOk'))
+        : x.state === 'wait' ? (x.key === 'pCos' ? t('pCosWait').replace('{n}', x.pend) : t(o.client ? 'pWaitC' : 'pWaitA')) : t(x.when);
+      const act = x.doc && o.act ? o.act(x) : '';
+      return `<li class="dp-${x.state}"><span class="dp-dot" aria-hidden="true"><svg viewBox="0 0 24 24">${ic[x.state]}</svg></span><div><b>${t(x.key)}</b><small>${note}</small>${act}</div></li>`; }).join('')}</ol></div>`;
+  };
+})();

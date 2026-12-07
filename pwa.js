@@ -65,7 +65,7 @@
     toast(`<b>${T.iosTitle}</b><br>${T.iosSteps}`, [['OK', 'pri', () => store.set('pwak-ios-dismissed', '1')]]);
   }
   window.PWAKit = {
-    standalone, isIOS, showIOSHint,
+    standalone, isIOS, showIOSHint, canPrompt: () => !!deferred,
     /* Push: call from a button tap. vapidPublicKey = base64url public key; save(sub) stores the JSON (e.g. Supabase insert). */
     async subscribePush(vapidPublicKey, save) {
       if (isIOS && !standalone) { showIOSHint(true); return { ok: false, reason: 'ios-needs-home-screen' }; }
